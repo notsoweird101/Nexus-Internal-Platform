@@ -1,0 +1,1409 @@
+{
+    "Evals": {
+    "Op-based-Evals": {
+        "file-management": {
+          "op-file-operations": {
+            "id": "op-file-operations",
+            "name": "File Operations",
+            "description": "File management operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 56,
+                "failure": 44,
+                "promptCount": 1020,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 960,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 900,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 840,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 780,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-open-files": {
+            "id": "op-open-files",
+            "name": "Open Files",
+            "description": "File opening operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 57,
+                "failure": 43,
+                "promptCount": 970,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 910,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 850,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 790,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 730,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-organize-files": {
+            "id": "op-organize-files",
+            "name": "Organize Files",
+            "description": "File organization operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 960,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 900,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 840,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 44,
+                "failure": 56,
+                "promptCount": 780,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 40,
+                "failure": 60,
+                "promptCount": 720,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-delete": {
+            "id": "op-delete",
+            "name": "Delete",
+            "description": "Deletion operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 57,
+                "failure": 43,
+                "promptCount": 880,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 820,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 760,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 700,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 640,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-download": {
+            "id": "op-download",
+            "name": "Download",
+            "description": "Download operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 970,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 910,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 850,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 44,
+                "failure": 56,
+                "promptCount": 790,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 40,
+                "failure": 60,
+                "promptCount": 730,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-share-files": {
+            "id": "op-share-files",
+            "name": "Share Files",
+            "description": "File sharing operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 940,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 880,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 820,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 760,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 38,
+                "failure": 62,
+                "promptCount": 700,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "search-operations": {
+          "op-events-search": {
+            "id": "op-events-search",
+            "name": "Events Search",
+            "description": "Searching for events",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 1000,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 940,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 880,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 820,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 38,
+                "failure": 62,
+                "promptCount": 760,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-find-people": {
+            "id": "op-find-people",
+            "name": "Find People",
+            "description": "People search operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 990,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 930,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 870,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 810,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 39,
+                "failure": 61,
+                "promptCount": 750,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-find-video": {
+            "id": "op-find-video",
+            "name": "Find Video",
+            "description": "Video search operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 960,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 900,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 44,
+                "failure": 56,
+                "promptCount": 840,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 40,
+                "failure": 60,
+                "promptCount": 780,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 36,
+                "failure": 64,
+                "promptCount": 720,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-flights-search": {
+            "id": "op-flights-search",
+            "name": "Flights Search",
+            "description": "Flight booking operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 930,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 870,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 810,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 38,
+                "failure": 62,
+                "promptCount": 750,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 34,
+                "failure": 66,
+                "promptCount": 690,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-hotels-search": {
+            "id": "op-hotels-search",
+            "name": "Hotels Search",
+            "description": "Hotel booking operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 39,
+                "failure": 61,
+                "promptCount": 740,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 35,
+                "failure": 65,
+                "promptCount": 680,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-jobs-search": {
+            "id": "op-jobs-search",
+            "name": "Jobs Search",
+            "description": "Job search operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 950,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 890,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 830,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 41,
+                "failure": 59,
+                "promptCount": 770,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 37,
+                "failure": 63,
+                "promptCount": 710,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-restaurant-search": {
+            "id": "op-restaurant-search",
+            "name": "Restaurant Search",
+            "description": "Restaurant search operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 970,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 910,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 850,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 790,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 39,
+                "failure": 61,
+                "promptCount": 730,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-search-tweets": {
+            "id": "op-search-tweets",
+            "name": "Search Tweets",
+            "description": "Social media tweet search operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 910,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 850,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 790,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 38,
+                "failure": 62,
+                "promptCount": 730,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 34,
+                "failure": 66,
+                "promptCount": 670,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "communication": {
+          "op-email-manage": {
+            "id": "op-email-manage",
+            "name": "Email Management",
+            "description": "Email organization and management",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 55,
+                "failure": 45,
+                "promptCount": 1040,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 980,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 41,
+                "failure": 59,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-send-email": {
+            "id": "op-send-email",
+            "name": "Send Email",
+            "description": "Email sending operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 57,
+                "failure": 43,
+                "promptCount": 1020,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 960,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 900,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 840,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 780,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-messaging-groups": {
+            "id": "op-messaging-groups",
+            "name": "Messaging Groups",
+            "description": "Group messaging operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 55,
+                "failure": 45,
+                "promptCount": 990,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 930,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 870,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 810,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 41,
+                "failure": 59,
+                "promptCount": 750,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-send-message": {
+            "id": "op-send-message",
+            "name": "Send Message",
+            "description": "Messaging operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 56,
+                "failure": 44,
+                "promptCount": 980,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 740,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-follow-people": {
+            "id": "op-follow-people",
+            "name": "Follow People",
+            "description": "Social media following operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 940,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 880,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 820,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 44,
+                "failure": 56,
+                "promptCount": 760,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 40,
+                "failure": 60,
+                "promptCount": 700,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-video-call": {
+            "id": "op-video-call",
+            "name": "Video Call",
+            "description": "Video calling operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 950,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 890,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 830,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 770,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 38,
+                "failure": 62,
+                "promptCount": 710,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "system-operations": {
+          "op-brew": {
+            "id": "op-brew",
+            "name": "Brew",
+            "description": "Package management operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 55,
+                "failure": 45,
+                "promptCount": 1010,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 950,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 890,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 830,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 41,
+                "failure": 59,
+                "promptCount": 770,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-paste": {
+            "id": "op-paste",
+            "name": "Paste",
+            "description": "Paste operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 59,
+                "failure": 41,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 56,
+                "failure": 44,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 740,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 45,
+                "failure": 55,
+                "promptCount": 680,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-sign-up": {
+            "id": "op-sign-up",
+            "name": "Sign Up",
+            "description": "User registration operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 890,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 830,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 770,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 710,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 39,
+                "failure": 61,
+                "promptCount": 650,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-signin": {
+            "id": "op-signin",
+            "name": "Sign In",
+            "description": "User authentication operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 56,
+                "failure": 44,
+                "promptCount": 930,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 870,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 810,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 750,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 690,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "browser-operations": {
+          "op-browser-tab-management": {
+            "id": "op-browser-tab-management",
+            "name": "Browser Tab Management",
+            "description": "Managing browser tabs efficiently",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 980,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 39,
+                "failure": 61,
+                "promptCount": 740,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "multimedia": {
+          "op-play-music-video": {
+            "id": "op-play-music-video",
+            "name": "Play Music/Video",
+            "description": "Media playback operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 56,
+                "failure": 44,
+                "promptCount": 980,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 740,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-pip": {
+            "id": "op-pip",
+            "name": "PiP",
+            "description": "Picture-in-Picture operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 930,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 49,
+                "failure": 51,
+                "promptCount": 870,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 810,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 750,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 38,
+                "failure": 62,
+                "promptCount": 690,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-playback-controls": {
+            "id": "op-playback-controls",
+            "name": "Playback Controls",
+            "description": "Media playback control operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 57,
+                "failure": 43,
+                "promptCount": 960,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 900,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 840,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 780,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 720,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "productivity": {
+          "op-calendar": {
+            "id": "op-calendar",
+            "name": "Calendar",
+            "description": "Calendar management operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 58,
+                "failure": 42,
+                "promptCount": 1050,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 55,
+                "failure": 45,
+                "promptCount": 990,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 52,
+                "failure": 48,
+                "promptCount": 930,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 48,
+                "failure": 52,
+                "promptCount": 870,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 44,
+                "failure": 56,
+                "promptCount": 810,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-date-picker": {
+            "id": "op-date-picker",
+            "name": "Date Picker",
+            "description": "Date selection operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 56,
+                "failure": 44,
+                "promptCount": 950,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 890,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 830,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 46,
+                "failure": 54,
+                "promptCount": 770,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 42,
+                "failure": 58,
+                "promptCount": 710,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          },
+          "op-reminder": {
+            "id": "op-reminder",
+            "name": "Reminder",
+            "description": "Setting up and managing reminders",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 57,
+                "failure": 43,
+                "promptCount": 1030,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 54,
+                "failure": 46,
+                "promptCount": 970,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 51,
+                "failure": 49,
+                "promptCount": 910,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 850,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 790,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "navigation": {
+          "op-maps-navigation": {
+            "id": "op-maps-navigation",
+            "name": "Maps Navigation",
+            "description": "Navigation and directions operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 53,
+                "failure": 47,
+                "promptCount": 980,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 920,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 860,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 43,
+                "failure": 57,
+                "promptCount": 800,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 39,
+                "failure": 61,
+                "promptCount": 740,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        },
+        "e-commerce": {
+          "op-shopping-cart": {
+            "id": "op-shopping-cart",
+            "name": "Shopping Cart",
+            "description": "Shopping cart management operations",
+            "recentEvalCycles": [
+              {
+                "id": 12,
+                "success": 50,
+                "failure": 50,
+                "promptCount": 940,
+                "timestamp": {"__time": "2024-05-15T00:00:00Z"}
+              },
+              {
+                "id": 11,
+                "success": 47,
+                "failure": 53,
+                "promptCount": 880,
+                "timestamp": {"__time": "2024-04-15T00:00:00Z"}
+              },
+              {
+                "id": 10,
+                "success": 44,
+                "failure": 56,
+                "promptCount": 820,
+                "timestamp": {"__time": "2024-03-15T00:00:00Z"}
+              },
+              {
+                "id": 9,
+                "success": 40,
+                "failure": 60,
+                "promptCount": 760,
+                "timestamp": {"__time": "2024-02-15T00:00:00Z"}
+              },
+              {
+                "id": 8,
+                "success": 36,
+                "failure": 64,
+                "promptCount": 700,
+                "timestamp": {"__time": "2024-01-15T00:00:00Z"}
+              }
+            ]
+          }
+        }
+    }
+}}

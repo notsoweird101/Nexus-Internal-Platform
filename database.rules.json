@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "invitedUsers": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "categories": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "boardDeletionRequests": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "scheduled_posts": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "$other": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

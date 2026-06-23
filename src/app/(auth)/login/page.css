@@ -1,0 +1,39 @@
+.heading {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: fit-content; /* Responsive width */
+    height: 20vh; /* Responsive height */
+    font-family: 'Rajdhani', sans-serif;
+    padding: 1rem;
+  }
+  
+  .typing {
+    border-right: 0.15em solid #f4b183;
+    white-space: nowrap;
+    overflow: hidden;
+    letter-spacing: 0.1em;
+    font-weight: bold;
+    font-size: 4vw; /* Responsive font size */
+    font-size: 2.5rem;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(90deg, #eec3c3, #f4b183);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: blink-caret 0.75s step-end infinite;
+  }
+  
+  @keyframes blink-caret {
+    from, to {
+      border-color: transparent;
+    }
+    50% {
+      border-color: #f4b183;
+    }
+  }
+  

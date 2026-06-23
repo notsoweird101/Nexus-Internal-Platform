@@ -1,0 +1,160 @@
+# Complete HRMS App Router Structure
+
+```
+attendance/                           # Main HRMS folder
+├── page.tsx                         # Main HRMS Dashboard (/attendance)
+├── layout.tsx                       # HRMS Layout wrapper
+├── loading.tsx                      # Loading component
+├── error.tsx                        # Error boundary
+│
+├── dashboard/
+│   └── page.tsx                     # Detailed dashboard (/attendance/dashboard)
+│
+├── clock/
+│   ├── page.tsx                     # Clock In/Out page (/attendance/clock)
+│   └── components/
+│       └── ClockWidget.tsx
+│
+├── tracker/
+│   ├── page.tsx                     # Attendance tracker (/attendance/tracker)
+│   └── components/
+│       ├── AttendanceTable.tsx
+│       └── AttendanceChart.tsx
+│
+├── calendar/
+│   ├── page.tsx                     # Calendar view (/attendance/calendar)
+│   └── components/
+│       └── AttendanceCalendar.tsx
+│
+├── leaves/
+│   ├── page.tsx                     # Leaves main page (/attendance/leaves)
+│   ├── apply/
+│   │   └── page.tsx                 # Apply leave (/attendance/leaves/apply)
+│   ├── history/
+│   │   └── page.tsx                 # Leave history (/attendance/leaves/history)
+│   ├── balance/
+│   │   └── page.tsx                 # Leave balance (/attendance/leaves/balance)
+│   └── components/
+│       ├── LeaveForm.tsx
+│       ├── LeaveCard.tsx
+│       └── LeaveCalendar.tsx
+│
+├── payroll/
+│   ├── page.tsx                     # Payroll main (/attendance/payroll)
+│   ├── payslip/
+│   │   ├── page.tsx                 # Current payslip (/attendance/payroll/payslip)
+│   │   └── [month]/
+│   │       └── page.tsx             # Monthly payslip (/attendance/payroll/payslip/[month])
+│   ├── history/
+│   │   └── page.tsx                 # Payroll history (/attendance/payroll/history)
+│   ├── salary/
+│   │   └── page.tsx                 # Salary breakdown (/attendance/payroll/salary)
+│   └── components/
+│       ├── PayslipViewer.tsx
+│       ├── SalaryBreakdown.tsx
+│       └── PayrollChart.tsx
+│
+├── components/                      # Shared HRMS components
+│   ├── ui/                         # Reusable UI components
+│   │   ├── Button.tsx
+│   │   ├── Card.tsx
+│   │   ├── Modal.tsx
+│   │   ├── Loading.tsx
+│   │   ├── Input.tsx
+│   │   └── Badge.tsx
+│   │
+│   ├── layout/                     # Layout components
+│   │   ├── Sidebar.tsx
+│   │   ├── Header.tsx
+│   │   ├── Navigation.tsx
+│   │   └── Breadcrumb.tsx
+│   │
+│   └── shared/                     # Shared business components
+│       ├── DatePicker.tsx
+│       ├── TimeSelector.tsx
+│       ├── StatusBadge.tsx
+│       └── StatCard.tsx
+│
+├── api/                           # API routes
+│   ├── auth/
+│   │   ├── zoho-auth/
+│   │   │   └── route.ts           # POST /attendance/api/auth/zoho-auth
+│   │   ├── refresh-token/
+│   │   │   └── route.ts           # POST /attendance/api/auth/refresh-token
+│   │   └── callback/
+│   │       └── route.ts           # GET /attendance/api/auth/callback
+│   │
+│   ├── attendance/
+│   │   ├── clock-in/
+│   │   │   └── route.ts           # POST /attendance/api/attendance/clock-in
+│   │   ├── clock-out/
+│   │   │   └── route.ts           # POST /attendance/api/attendance/clock-out
+│   │   ├── records/
+│   │   │   └── route.ts           # GET /attendance/api/attendance/records
+│   │   ├── today/
+│   │   │   └── route.ts           # GET /attendance/api/attendance/today
+│   │   └── summary/
+│   │       └── route.ts           # GET /attendance/api/attendance/summary
+│   │
+│   ├── leaves/
+│   │   ├── apply/
+│   │   │   └── route.ts           # POST /attendance/api/leaves/apply
+│   │   ├── balance/
+│   │   │   └── route.ts           # GET /attendance/api/leaves/balance
+│   │   ├── history/
+│   │   │   └── route.ts           # GET /attendance/api/leaves/history
+│   │   ├── approve/
+│   │   │   └── route.ts           # POST /attendance/api/leaves/approve
+│   │   └── cancel/
+│   │       └── route.ts           # POST /attendance/api/leaves/cancel
+│   │
+│   └── payroll/
+│       ├── payslip/
+│       │   └── route.ts           # GET /attendance/api/payroll/payslip
+│       ├── salary/
+│       │   └── route.ts           # GET /attendance/api/payroll/salary
+│       └── history/
+│           └── route.ts           # GET /attendance/api/payroll/history
+│
+├── lib/                          # Utility libraries
+│   ├── zoho/
+│   │   ├── auth.ts              # Zoho authentication utilities
+│   │   ├── api.ts               # Zoho API client
+│   │   ├── types.ts             # Zoho API types
+│   │   └── endpoints.ts         # API endpoint constants
+│   │
+│   ├── utils/
+│   │   ├── date.ts              # Date formatting utilities
+│   │   ├── format.ts            # General formatting utilities
+│   │   ├── validation.ts        # Form validation schemas
+│   │   └── constants.ts         # App constants
+│   │
+│   └── hooks/                   # Custom React hooks
+│       ├── useAttendance.ts
+│       ├── useLeaves.ts
+│       ├── usePayroll.ts
+│       ├── useZohoAuth.ts
+│       └── useLocalStorage.ts
+│
+├── types/                       # TypeScript type definitions
+│   ├── attendance.ts
+│   ├── leaves.ts
+│   ├── payroll.ts
+│   ├── user.ts
+│   └── api.ts
+│
+└── styles/                      # Styling files
+    ├── globals.css
+    ├── hrms.module.css
+    └── components.css
+```
+
+## Key Files to Create First:
+
+1. **attendance/page.tsx** - Main dashboard (already created above)
+2. **attendance/layout.tsx** - HRMS layout wrapper
+3. **attendance/lib/zoho/auth.ts** - Zoho authentication
+4. **attendance/api/auth/zoho-auth/route.ts** - Auth API route
+5. **attendance/components/ui/** - Basic UI components
+
+This structure follows Next.js 13+ App Router conventions where each folder with a `page.tsx` becomes a route.

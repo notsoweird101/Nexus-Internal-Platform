@@ -1,0 +1,1743 @@
+[
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sketching",
+    "sub_feature_id": "2d-sketching",
+    "sub_feature_name": "2D sketching",
+    "tag": "op-f360-sketching",
+    "category": "Design & 3D Modeling",
+    "total_count": 1456,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 213,
+        "1710x1112": 328,
+        "1470x956": 492,
+        "1280x832": 307,
+        "1024x666": 116
+      },
+      "os_types": {
+        "macOS_Tahoe": 767,
+        "macOS_Sequoia": 460,
+        "Windows_11": 115,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 825,
+        "non_contextual": 631
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sketching",
+    "sub_feature_id": "constraints",
+    "sub_feature_name": "constraints",
+    "tag": "op-f360-sketching",
+    "category": "Design & 3D Modeling",
+    "total_count": 1456,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 213,
+        "1710x1112": 327,
+        "1470x956": 492,
+        "1280x832": 307,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 767,
+        "macOS_Sequoia": 460,
+        "Windows_11": 115,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 825,
+        "non_contextual": 631
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sketching",
+    "sub_feature_id": "dimensions",
+    "sub_feature_name": "dimensions",
+    "tag": "op-f360-sketching",
+    "category": "Design & 3D Modeling",
+    "total_count": 1456,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 212,
+        "1710x1112": 328,
+        "1470x956": 492,
+        "1280x832": 307,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 767,
+        "macOS_Sequoia": 460,
+        "Windows_11": 115,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 825,
+        "non_contextual": 631
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sketching",
+    "sub_feature_id": "splines",
+    "sub_feature_name": "splines",
+    "tag": "op-f360-sketching",
+    "category": "Design & 3D Modeling",
+    "total_count": 1456,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 213,
+        "1710x1112": 327,
+        "1470x956": 492,
+        "1280x832": 307,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 767,
+        "macOS_Sequoia": 460,
+        "Windows_11": 115,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 826,
+        "non_contextual": 630
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sketching",
+    "sub_feature_id": "text",
+    "sub_feature_name": "text",
+    "tag": "op-f360-sketching",
+    "category": "Design & 3D Modeling",
+    "total_count": 1455,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 212,
+        "1710x1112": 328,
+        "1470x956": 492,
+        "1280x832": 307,
+        "1024x666": 116
+      },
+      "os_types": {
+        "macOS_Tahoe": 767,
+        "macOS_Sequoia": 460,
+        "Windows_11": 115,
+        "Windows_10": 113
+      },
+      "contextual": {
+        "contextual": 825,
+        "non_contextual": 630
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sketching",
+    "sub_feature_id": "project-geometry",
+    "sub_feature_name": "project geometry",
+    "tag": "op-f360-sketching",
+    "category": "Design & 3D Modeling",
+    "total_count": 1455,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 212,
+        "1710x1112": 327,
+        "1470x956": 492,
+        "1280x832": 307,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 767,
+        "macOS_Sequoia": 460,
+        "Windows_11": 115,
+        "Windows_10": 113
+      },
+      "contextual": {
+        "contextual": 825,
+        "non_contextual": 630
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "parametric-modeling",
+    "sub_feature_id": "history-based-modeling",
+    "sub_feature_name": "History-based feature modeling (extrude, revolve, sweep, loft)",
+    "tag": "op-f360-para-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 2430,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 355,
+        "1710x1112": 547,
+        "1470x956": 821,
+        "1280x832": 513,
+        "1024x666": 194
+      },
+      "os_types": {
+        "macOS_Tahoe": 1280,
+        "macOS_Sequoia": 768,
+        "Windows_11": 192,
+        "Windows_10": 190
+      },
+      "contextual": {
+        "contextual": 1378,
+        "non_contextual": 1052
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "parametric-modeling",
+    "sub_feature_id": "parameters",
+    "sub_feature_name": "parameters",
+    "tag": "op-f360-para-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 2430,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 354,
+        "1710x1112": 547,
+        "1470x956": 821,
+        "1280x832": 513,
+        "1024x666": 195
+      },
+      "os_types": {
+        "macOS_Tahoe": 1281,
+        "macOS_Sequoia": 767,
+        "Windows_11": 192,
+        "Windows_10": 190
+      },
+      "contextual": {
+        "contextual": 1378,
+        "non_contextual": 1052
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "parametric-modeling",
+    "sub_feature_id": "equations",
+    "sub_feature_name": "equations",
+    "tag": "op-f360-para-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 2429,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 355,
+        "1710x1112": 546,
+        "1470x956": 822,
+        "1280x832": 512,
+        "1024x666": 194
+      },
+      "os_types": {
+        "macOS_Tahoe": 1280,
+        "macOS_Sequoia": 768,
+        "Windows_11": 192,
+        "Windows_10": 189
+      },
+      "contextual": {
+        "contextual": 1377,
+        "non_contextual": 1052
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "freeform-modeling",
+    "sub_feature_id": "t-spline-sculpting",
+    "sub_feature_name": "T-Spline sculpting for creating complex organic shapes and surfaces",
+    "tag": "op-f360-freeform-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 6147,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 897,
+        "1710x1112": 1383,
+        "1470x956": 2078,
+        "1280x832": 1297,
+        "1024x666": 492
+      },
+      "os_types": {
+        "macOS_Tahoe": 3239,
+        "macOS_Sequoia": 1942,
+        "Windows_11": 486,
+        "Windows_10": 480
+      },
+      "contextual": {
+        "contextual": 3485,
+        "non_contextual": 2662
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "surface-modeling",
+    "sub_feature_id": "advanced-surfacing-tools",
+    "sub_feature_name": "Advanced surfacing tools for creating and editing complex surfaces (patch, loft, etc.)",
+    "tag": "op-f360-surface-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 5823,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 850,
+        "1710x1112": 1310,
+        "1470x956": 1968,
+        "1280x832": 1228,
+        "1024x666": 467
+      },
+      "os_types": {
+        "macOS_Tahoe": 3069,
+        "macOS_Sequoia": 1840,
+        "Windows_11": 460,
+        "Windows_10": 454
+      },
+      "contextual": {
+        "contextual": 3302,
+        "non_contextual": 2521
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "direct-modeling",
+    "sub_feature_id": "push-pull-move-face",
+    "sub_feature_name": "Push-pull and move-face functionalities for quick edits of both native and imported geometry",
+    "tag": "op-f360-direct-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 4928,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 719,
+        "1710x1112": 1109,
+        "1470x956": 1666,
+        "1280x832": 1040,
+        "1024x666": 394
+      },
+      "os_types": {
+        "macOS_Tahoe": 2597,
+        "macOS_Sequoia": 1557,
+        "Windows_11": 389,
+        "Windows_10": 385
+      },
+      "contextual": {
+        "contextual": 2794,
+        "non_contextual": 2134
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "assembly-modeling",
+    "sub_feature_id": "bottom-up-top-down-design",
+    "sub_feature_name": "Bottom-up and top-down assembly design",
+    "tag": "op-f360-assembly-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 2278,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 333,
+        "1710x1112": 513,
+        "1470x956": 770,
+        "1280x832": 481,
+        "1024x666": 181
+      },
+      "os_types": {
+        "macOS_Tahoe": 1201,
+        "macOS_Sequoia": 720,
+        "Windows_11": 180,
+        "Windows_10": 177
+      },
+      "contextual": {
+        "contextual": 1292,
+        "non_contextual": 986
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "assembly-modeling",
+    "sub_feature_id": "joints-motion-studies",
+    "sub_feature_name": "joints and motion studies",
+    "tag": "op-f360-assembly-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 2278,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 332,
+        "1710x1112": 512,
+        "1470x956": 770,
+        "1280x832": 480,
+        "1024x666": 184
+      },
+      "os_types": {
+        "macOS_Tahoe": 1201,
+        "macOS_Sequoia": 719,
+        "Windows_11": 180,
+        "Windows_10": 178
+      },
+      "contextual": {
+        "contextual": 1291,
+        "non_contextual": 987
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "assembly-modeling",
+    "sub_feature_id": "component-management",
+    "sub_feature_name": "component management",
+    "tag": "op-f360-assembly-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 2278,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 333,
+        "1710x1112": 513,
+        "1470x956": 770,
+        "1280x832": 481,
+        "1024x666": 181
+      },
+      "os_types": {
+        "macOS_Tahoe": 1201,
+        "macOS_Sequoia": 720,
+        "Windows_11": 180,
+        "Windows_10": 177
+      },
+      "contextual": {
+        "contextual": 1292,
+        "non_contextual": 986
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sheet-metal",
+    "sub_feature_id": "creating-unfolding-tools",
+    "sub_feature_name": "Tools for creating and unfolding sheet metal components",
+    "tag": "op-f360-sheet-metal",
+    "category": "Design & 3D Modeling",
+    "total_count": 1428,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 209,
+        "1710x1112": 321,
+        "1470x956": 483,
+        "1280x832": 301,
+        "1024x666": 114
+      },
+      "os_types": {
+        "macOS_Tahoe": 753,
+        "macOS_Sequoia": 451,
+        "Windows_11": 113,
+        "Windows_10": 111
+      },
+      "contextual": {
+        "contextual": 810,
+        "non_contextual": 618
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sheet-metal",
+    "sub_feature_id": "flange",
+    "sub_feature_name": "flange",
+    "tag": "op-f360-sheet-metal",
+    "category": "Design & 3D Modeling",
+    "total_count": 1428,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 208,
+        "1710x1112": 321,
+        "1470x956": 483,
+        "1280x832": 301,
+        "1024x666": 115
+      },
+      "os_types": {
+        "macOS_Tahoe": 753,
+        "macOS_Sequoia": 451,
+        "Windows_11": 113,
+        "Windows_10": 111
+      },
+      "contextual": {
+        "contextual": 809,
+        "non_contextual": 619
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sheet-metal",
+    "sub_feature_id": "bend",
+    "sub_feature_name": "bend",
+    "tag": "op-f360-sheet-metal",
+    "category": "Design & 3D Modeling",
+    "total_count": 1428,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 209,
+        "1710x1112": 321,
+        "1470x956": 483,
+        "1280x832": 301,
+        "1024x666": 114
+      },
+      "os_types": {
+        "macOS_Tahoe": 752,
+        "macOS_Sequoia": 451,
+        "Windows_11": 113,
+        "Windows_10": 112
+      },
+      "contextual": {
+        "contextual": 810,
+        "non_contextual": 618
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "sheet-metal",
+    "sub_feature_id": "flat-pattern-creation",
+    "sub_feature_name": "flat pattern creation",
+    "tag": "op-f360-sheet-metal",
+    "category": "Design & 3D Modeling",
+    "total_count": 1428,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 208,
+        "1710x1112": 322,
+        "1470x956": 482,
+        "1280x832": 302,
+        "1024x666": 114
+      },
+      "os_types": {
+        "macOS_Tahoe": 752,
+        "macOS_Sequoia": 452,
+        "Windows_11": 112,
+        "Windows_10": 112
+      },
+      "contextual": {
+        "contextual": 809,
+        "non_contextual": 619
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "mesh-modeling",
+    "sub_feature_id": "repairing-mesh",
+    "sub_feature_name": "Tools for repairing mesh files (STL, OBJ)",
+    "tag": "op-f360-mesh-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 1463,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 214,
+        "1710x1112": 329,
+        "1470x956": 494,
+        "1280x832": 309,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 771,
+        "macOS_Sequoia": 462,
+        "Windows_11": 116,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 829,
+        "non_contextual": 634
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "mesh-modeling",
+    "sub_feature_id": "editing-mesh",
+    "sub_feature_name": "editing mesh files",
+    "tag": "op-f360-mesh-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 1463,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 214,
+        "1710x1112": 330,
+        "1470x956": 494,
+        "1280x832": 308,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 771,
+        "macOS_Sequoia": 463,
+        "Windows_11": 115,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 830,
+        "non_contextual": 633
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "mesh-modeling",
+    "sub_feature_id": "manipulating-mesh",
+    "sub_feature_name": "manipulating mesh files",
+    "tag": "op-f360-mesh-modelling",
+    "category": "Design & 3D Modeling",
+    "total_count": 1463,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 213,
+        "1710x1112": 329,
+        "1470x956": 495,
+        "1280x832": 309,
+        "1024x666": 117
+      },
+      "os_types": {
+        "macOS_Tahoe": 771,
+        "macOS_Sequoia": 462,
+        "Windows_11": 116,
+        "Windows_10": 114
+      },
+      "contextual": {
+        "contextual": 829,
+        "non_contextual": 634
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "generative-design",
+    "sub_feature_id": "ai-powered-design-exploration",
+    "sub_feature_name": "AI-powered design exploration to generate multiple design outcomes based on constraints and manufacturing processes",
+    "tag": "op-f360-generative-design",
+    "category": "Engineering & Simulation",
+    "total_count": 2847,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 416,
+        "1710x1112": 641,
+        "1470x956": 963,
+        "1280x832": 601,
+        "1024x666": 226
+      },
+      "os_types": {
+        "macOS_Tahoe": 1500,
+        "macOS_Sequoia": 900,
+        "Windows_11": 225,
+        "Windows_10": 222
+      },
+      "contextual": {
+        "contextual": 1614,
+        "non_contextual": 1233
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "simulation",
+    "sub_feature_id": "static-stress-analysis",
+    "sub_feature_name": "Static and non-linear stress analysis",
+    "tag": "op-f360-simulation-fea",
+    "category": "Engineering & Simulation",
+    "total_count": 886,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 129,
+        "1710x1112": 199,
+        "1470x956": 299,
+        "1280x832": 187,
+        "1024x666": 72
+      },
+      "os_types": {
+        "macOS_Tahoe": 467,
+        "macOS_Sequoia": 280,
+        "Windows_11": 70,
+        "Windows_10": 69
+      },
+      "contextual": {
+        "contextual": 502,
+        "non_contextual": 384
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "simulation",
+    "sub_feature_id": "modal-frequency",
+    "sub_feature_name": "modal frequency",
+    "tag": "op-f360-simulation-fea",
+    "category": "Engineering & Simulation",
+    "total_count": 885,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 129,
+        "1710x1112": 199,
+        "1470x956": 299,
+        "1280x832": 186,
+        "1024x666": 72
+      },
+      "os_types": {
+        "macOS_Tahoe": 467,
+        "macOS_Sequoia": 280,
+        "Windows_11": 70,
+        "Windows_10": 68
+      },
+      "contextual": {
+        "contextual": 502,
+        "non_contextual": 383
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "simulation",
+    "sub_feature_id": "thermal-analysis",
+    "sub_feature_name": "thermal and thermal stress analysis",
+    "tag": "op-f360-simulation-fea",
+    "category": "Engineering & Simulation",
+    "total_count": 886,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 130,
+        "1710x1112": 199,
+        "1470x956": 299,
+        "1280x832": 187,
+        "1024x666": 71
+      },
+      "os_types": {
+        "macOS_Tahoe": 466,
+        "macOS_Sequoia": 280,
+        "Windows_11": 70,
+        "Windows_10": 70
+      },
+      "contextual": {
+        "contextual": 502,
+        "non_contextual": 384
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "simulation",
+    "sub_feature_id": "structural-buckling",
+    "sub_feature_name": "structural buckling",
+    "tag": "op-f360-simulation-fea",
+    "category": "Engineering & Simulation",
+    "total_count": 885,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 129,
+        "1710x1112": 200,
+        "1470x956": 300,
+        "1280x832": 187,
+        "1024x666": 69
+      },
+      "os_types": {
+        "macOS_Tahoe": 467,
+        "macOS_Sequoia": 280,
+        "Windows_11": 70,
+        "Windows_10": 68
+      },
+      "contextual": {
+        "contextual": 502,
+        "non_contextual": 383
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "electronics-cooling",
+    "sub_feature_id": "heat-dissipation-simulation",
+    "sub_feature_name": "Simulation tools to analyze and manage heat dissipation in electronic components",
+    "tag": "op-f360-electronics-cooling",
+    "category": "Engineering & Simulation",
+    "total_count": 2156,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 315,
+        "1710x1112": 485,
+        "1470x956": 729,
+        "1280x832": 455,
+        "1024x666": 172
+      },
+      "os_types": {
+        "macOS_Tahoe": 1136,
+        "macOS_Sequoia": 681,
+        "Windows_11": 170,
+        "Windows_10": 169
+      },
+      "contextual": {
+        "contextual": 1222,
+        "non_contextual": 934
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "event-simulation",
+    "sub_feature_id": "impact-analysis",
+    "sub_feature_name": "Analysis of how a design withstands impacts and other dynamic events",
+    "tag": "op-f360-event-simulation",
+    "category": "Engineering & Simulation",
+    "total_count": 3284,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 479,
+        "1710x1112": 739,
+        "1470x956": 1110,
+        "1280x832": 693,
+        "1024x666": 263
+      },
+      "os_types": {
+        "macOS_Tahoe": 1731,
+        "macOS_Sequoia": 1038,
+        "Windows_11": 260,
+        "Windows_10": 255
+      },
+      "contextual": {
+        "contextual": 1862,
+        "non_contextual": 1422
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "shape-optimization",
+    "sub_feature_id": "topology-optimization",
+    "sub_feature_name": "Topology optimization to lighten components while maintaining structural integrity",
+    "tag": "op-f360-shape-optimization",
+    "category": "Engineering & Simulation",
+    "total_count": 1837,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 268,
+        "1710x1112": 413,
+        "1470x956": 621,
+        "1280x832": 387,
+        "1024x666": 148
+      },
+      "os_types": {
+        "macOS_Tahoe": 968,
+        "macOS_Sequoia": 581,
+        "Windows_11": 145,
+        "Windows_10": 143
+      },
+      "contextual": {
+        "contextual": 1042,
+        "non_contextual": 795
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "schematic-design",
+    "sub_feature_id": "logical-electronic-schematics",
+    "sub_feature_name": "Creation of logical electronic schematics with a comprehensive library of components",
+    "tag": "op-f360-schematic-design",
+    "category": "Electronics (ECAD)",
+    "total_count": 2632,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 384,
+        "1710x1112": 592,
+        "1470x956": 890,
+        "1280x832": 555,
+        "1024x666": 211
+      },
+      "os_types": {
+        "macOS_Tahoe": 1387,
+        "macOS_Sequoia": 832,
+        "Windows_11": 208,
+        "Windows_10": 205
+      },
+      "contextual": {
+        "contextual": 1492,
+        "non_contextual": 1140
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "pcb-layout",
+    "sub_feature_id": "2d-3d-pcb-design",
+    "sub_feature_name": "2D and 3D printed circuit board layout and design",
+    "tag": "op-f360-pcb-layout",
+    "category": "Electronics (ECAD)",
+    "total_count": 1863,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 272,
+        "1710x1112": 419,
+        "1470x956": 630,
+        "1280x832": 393,
+        "1024x666": 149
+      },
+      "os_types": {
+        "macOS_Tahoe": 982,
+        "macOS_Sequoia": 589,
+        "Windows_11": 147,
+        "Windows_10": 145
+      },
+      "contextual": {
+        "contextual": 1056,
+        "non_contextual": 807
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "component-libraries",
+    "sub_feature_id": "electronic-components-library",
+    "sub_feature_name": "Access to a vast library of electronic components and the ability to create custom parts",
+    "tag": "op-f360-component-libraries",
+    "category": "Electronics (ECAD)",
+    "total_count": 2167,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 316,
+        "1710x1112": 488,
+        "1470x956": 732,
+        "1280x832": 457,
+        "1024x666": 174
+      },
+      "os_types": {
+        "macOS_Tahoe": 1142,
+        "macOS_Sequoia": 685,
+        "Windows_11": 171,
+        "Windows_10": 169
+      },
+      "contextual": {
+        "contextual": 1229,
+        "non_contextual": 938
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "mcad-ecad-integration",
+    "sub_feature_id": "mechanical-electronic-integration",
+    "sub_feature_name": "Seamless integration between mechanical and electronic designs to ensure proper fit and form",
+    "tag": "op-f360-mcad-ecad-integration",
+    "category": "Electronics (ECAD)",
+    "total_count": 1591,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 232,
+        "1710x1112": 358,
+        "1470x956": 538,
+        "1280x832": 336,
+        "1024x666": 127
+      },
+      "os_types": {
+        "macOS_Tahoe": 838,
+        "macOS_Sequoia": 503,
+        "Windows_11": 126,
+        "Windows_10": 124
+      },
+      "contextual": {
+        "contextual": 902,
+        "non_contextual": 689
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "spice-simulation",
+    "sub_feature_id": "electronic-circuit-simulation",
+    "sub_feature_name": "Simulation of electronic circuit behavior to validate performance",
+    "tag": "op-f360-spice-simulation",
+    "category": "Electronics (ECAD)",
+    "total_count": 2623,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 383,
+        "1710x1112": 590,
+        "1470x956": 887,
+        "1280x832": 553,
+        "1024x666": 210
+      },
+      "os_types": {
+        "macOS_Tahoe": 1382,
+        "macOS_Sequoia": 829,
+        "Windows_11": 207,
+        "Windows_10": 205
+      },
+      "contextual": {
+        "contextual": 1487,
+        "non_contextual": 1136
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "axis-milling",
+    "sub_feature_id": "standard-cnc-toolpath",
+    "sub_feature_name": "Toolpath generation for standard CNC machining operations",
+    "tag": "op-f360-axis-milling",
+    "category": "Manufacturing (CAM)",
+    "total_count": 1778,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 260,
+        "1710x1112": 400,
+        "1470x956": 601,
+        "1280x832": 375,
+        "1024x666": 142
+      },
+      "os_types": {
+        "macOS_Tahoe": 937,
+        "macOS_Sequoia": 562,
+        "Windows_11": 141,
+        "Windows_10": 138
+      },
+      "contextual": {
+        "contextual": 1008,
+        "non_contextual": 770
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "axis-milling",
+    "sub_feature_id": "multi-axis-toolpath",
+    "sub_feature_name": "Simultaneous multi-axis toolpaths for machining complex geometries",
+    "tag": "op-f360-axis-milling",
+    "category": "Manufacturing (CAM)",
+    "total_count": 1778,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 259,
+        "1710x1112": 400,
+        "1470x956": 601,
+        "1280x832": 375,
+        "1024x666": 143
+      },
+      "os_types": {
+        "macOS_Tahoe": 937,
+        "macOS_Sequoia": 562,
+        "Windows_11": 140,
+        "Windows_10": 139
+      },
+      "contextual": {
+        "contextual": 1008,
+        "non_contextual": 770
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "turning",
+    "sub_feature_id": "lathe-toolpath",
+    "sub_feature_name": "Toolpath generation for lathes and turning centers",
+    "tag": "op-f360-turning",
+    "category": "Manufacturing (CAM)",
+    "total_count": 2834,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 414,
+        "1710x1112": 638,
+        "1470x956": 958,
+        "1280x832": 598,
+        "1024x666": 226
+      },
+      "os_types": {
+        "macOS_Tahoe": 1493,
+        "macOS_Sequoia": 896,
+        "Windows_11": 224,
+        "Windows_10": 221
+      },
+      "contextual": {
+        "contextual": 1607,
+        "non_contextual": 1227
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "additive-manufacturing",
+    "sub_feature_id": "fff-toolpath",
+    "sub_feature_name": "Fused Filament Fabrication (FFF) toolpath generation and simulation",
+    "tag": "op-f360-additive-manufacturing",
+    "category": "Manufacturing (CAM)",
+    "total_count": 972,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 142,
+        "1710x1112": 219,
+        "1470x956": 329,
+        "1280x832": 205,
+        "1024x666": 77
+      },
+      "os_types": {
+        "macOS_Tahoe": 512,
+        "macOS_Sequoia": 307,
+        "Windows_11": 77,
+        "Windows_10": 76
+      },
+      "contextual": {
+        "contextual": 551,
+        "non_contextual": 421
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "additive-manufacturing",
+    "sub_feature_id": "sls-toolpath",
+    "sub_feature_name": "Selective Laser Sintering (SLS) toolpath generation and simulation",
+    "tag": "op-f360-additive-manufacturing",
+    "category": "Manufacturing (CAM)",
+    "total_count": 971,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 142,
+        "1710x1112": 218,
+        "1470x956": 328,
+        "1280x832": 205,
+        "1024x666": 78
+      },
+      "os_types": {
+        "macOS_Tahoe": 512,
+        "macOS_Sequoia": 307,
+        "Windows_11": 76,
+        "Windows_10": 76
+      },
+      "contextual": {
+        "contextual": 551,
+        "non_contextual": 420
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "nesting-fabrication",
+    "sub_feature_id": "automatic-arrangement",
+    "sub_feature_name": "Automatic arrangement of parts on a sheet for optimal material usage",
+    "tag": "op-f360-nesting-fabrication",
+    "category": "Manufacturing (CAM)",
+    "total_count": 3278,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 479,
+        "1710x1112": 738,
+        "1470x956": 1108,
+        "1280x832": 692,
+        "1024x666": 261
+      },
+      "os_types": {
+        "macOS_Tahoe": 1727,
+        "macOS_Sequoia": 1036,
+        "Windows_11": 259,
+        "Windows_10": 256
+      },
+      "contextual": {
+        "contextual": 1858,
+        "non_contextual": 1420
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "probing-inspection",
+    "sub_feature_id": "measurement-verification",
+    "sub_feature_name": "In-process measurement and quality verification",
+    "tag": "op-f360-probing-inspection",
+    "category": "Manufacturing (CAM)",
+    "total_count": 2789,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 407,
+        "1710x1112": 627,
+        "1470x956": 943,
+        "1280x832": 588,
+        "1024x666": 224
+      },
+      "os_types": {
+        "macOS_Tahoe": 1470,
+        "macOS_Sequoia": 882,
+        "Windows_11": 220,
+        "Windows_10": 217
+      },
+      "contextual": {
+        "contextual": 1581,
+        "non_contextual": 1208
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "cloud-collaboration",
+    "sub_feature_id": "real-time-sharing",
+    "sub_feature_name": "Real-time project sharing",
+    "tag": "op-f360-cloud-collaboration",
+    "category": "Data Management & Collaboration",
+    "total_count": 762,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 111,
+        "1710x1112": 172,
+        "1470x956": 258,
+        "1280x832": 161,
+        "1024x666": 60
+      },
+      "os_types": {
+        "macOS_Tahoe": 402,
+        "macOS_Sequoia": 241,
+        "Windows_11": 60,
+        "Windows_10": 59
+      },
+      "contextual": {
+        "contextual": 432,
+        "non_contextual": 330
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "cloud-collaboration",
+    "sub_feature_id": "version-control",
+    "sub_feature_name": "version control",
+    "tag": "op-f360-cloud-collaboration",
+    "category": "Data Management & Collaboration",
+    "total_count": 762,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 111,
+        "1710x1112": 172,
+        "1470x956": 257,
+        "1280x832": 161,
+        "1024x666": 61
+      },
+      "os_types": {
+        "macOS_Tahoe": 401,
+        "macOS_Sequoia": 241,
+        "Windows_11": 60,
+        "Windows_10": 60
+      },
+      "contextual": {
+        "contextual": 432,
+        "non_contextual": 330
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "cloud-collaboration",
+    "sub_feature_id": "commenting",
+    "sub_feature_name": "commenting for team collaboration",
+    "tag": "op-f360-cloud-collaboration",
+    "category": "Data Management & Collaboration",
+    "total_count": 763,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 112,
+        "1710x1112": 171,
+        "1470x956": 258,
+        "1280x832": 160,
+        "1024x666": 62
+      },
+      "os_types": {
+        "macOS_Tahoe": 402,
+        "macOS_Sequoia": 241,
+        "Windows_11": 61,
+        "Windows_10": 59
+      },
+      "contextual": {
+        "contextual": 433,
+        "non_contextual": 330
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "data-management",
+    "sub_feature_id": "project-organization",
+    "sub_feature_name": "Integrated project and data organization within the Fusion 360 environment",
+    "tag": "op-f360-data-management",
+    "category": "Data Management & Collaboration",
+    "total_count": 872,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 127,
+        "1710x1112": 196,
+        "1470x956": 295,
+        "1280x832": 184,
+        "1024x666": 70
+      },
+      "os_types": {
+        "macOS_Tahoe": 460,
+        "macOS_Sequoia": 276,
+        "Windows_11": 69,
+        "Windows_10": 67
+      },
+      "contextual": {
+        "contextual": 494,
+        "non_contextual": 378
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "data-management",
+    "sub_feature_id": "inspect",
+    "sub_feature_name": "Inspect",
+    "tag": "op-f360-data-management",
+    "category": "Data Management & Collaboration",
+    "total_count": 871,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 128,
+        "1710x1112": 196,
+        "1470x956": 294,
+        "1280x832": 184,
+        "1024x666": 69
+      },
+      "os_types": {
+        "macOS_Tahoe": 459,
+        "macOS_Sequoia": 275,
+        "Windows_11": 69,
+        "Windows_10": 68
+      },
+      "contextual": {
+        "contextual": 494,
+        "non_contextual": 377
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "file-import-export",
+    "sub_feature_id": "industry-standard-formats",
+    "sub_feature_name": "Support for a wide range of industry-standard file formats (STEP, IGES, STL, DWG, etc.)",
+    "tag": "op-f360-file-import-export",
+    "category": "Data Management & Collaboration",
+    "total_count": 1998,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 292,
+        "1710x1112": 450,
+        "1470x956": 675,
+        "1280x832": 422,
+        "1024x666": 159
+      },
+      "os_types": {
+        "macOS_Tahoe": 1053,
+        "macOS_Sequoia": 632,
+        "Windows_11": 158,
+        "Windows_10": 155
+      },
+      "contextual": {
+        "contextual": 1133,
+        "non_contextual": 865
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "version-control",
+    "sub_feature_id": "design-versioning",
+    "sub_feature_name": "Automatic and manual versioning of designs to track changes and milestones",
+    "tag": "op-f360-version-control",
+    "category": "Data Management & Collaboration",
+    "total_count": 1323,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 193,
+        "1710x1112": 298,
+        "1470x956": 447,
+        "1280x832": 279,
+        "1024x666": 106
+      },
+      "os_types": {
+        "macOS_Tahoe": 697,
+        "macOS_Sequoia": 418,
+        "Windows_11": 105,
+        "Windows_10": 103
+      },
+      "contextual": {
+        "contextual": 750,
+        "non_contextual": 573
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "settings",
+    "sub_feature_id": "settings",
+    "sub_feature_name": "Settings",
+    "tag": "op-f360-settings",
+    "category": "Data Management & Collaboration",
+    "total_count": 534,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 78,
+        "1710x1112": 120,
+        "1470x956": 180,
+        "1280x832": 113,
+        "1024x666": 43
+      },
+      "os_types": {
+        "macOS_Tahoe": 281,
+        "macOS_Sequoia": 169,
+        "Windows_11": 42,
+        "Windows_10": 42
+      },
+      "contextual": {
+        "contextual": 303,
+        "non_contextual": 231
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "settings",
+    "sub_feature_id": "preferences",
+    "sub_feature_name": "Preferences",
+    "tag": "op-f360-settings",
+    "category": "Data Management & Collaboration",
+    "total_count": 533,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 78,
+        "1710x1112": 120,
+        "1470x956": 180,
+        "1280x832": 112,
+        "1024x666": 43
+      },
+      "os_types": {
+        "macOS_Tahoe": 281,
+        "macOS_Sequoia": 169,
+        "Windows_11": 42,
+        "Windows_10": 41
+      },
+      "contextual": {
+        "contextual": 302,
+        "non_contextual": 231
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "settings",
+    "sub_feature_id": "viewport-appearance",
+    "sub_feature_name": "Viewport Appearance",
+    "tag": "op-f360-settings",
+    "category": "Data Management & Collaboration",
+    "total_count": 534,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 78,
+        "1710x1112": 120,
+        "1470x956": 181,
+        "1280x832": 112,
+        "1024x666": 43
+      },
+      "os_types": {
+        "macOS_Tahoe": 282,
+        "macOS_Sequoia": 169,
+        "Windows_11": 42,
+        "Windows_10": 41
+      },
+      "contextual": {
+        "contextual": 303,
+        "non_contextual": 231
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "settings",
+    "sub_feature_id": "utility",
+    "sub_feature_name": "Utility",
+    "tag": "op-f360-settings",
+    "category": "Data Management & Collaboration",
+    "total_count": 533,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 78,
+        "1710x1112": 121,
+        "1470x956": 180,
+        "1280x832": 113,
+        "1024x666": 41
+      },
+      "os_types": {
+        "macOS_Tahoe": 281,
+        "macOS_Sequoia": 168,
+        "Windows_11": 43,
+        "Windows_10": 41
+      },
+      "contextual": {
+        "contextual": 302,
+        "non_contextual": 231
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "2d-drawings",
+    "sub_feature_id": "associative-drawings",
+    "sub_feature_name": "Creation of associative 2D manufacturing drawings from 3D models",
+    "tag": "op-f360-2d-drawings",
+    "category": "Documentation & Visualization",
+    "total_count": 2867,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 419,
+        "1710x1112": 645,
+        "1470x956": 969,
+        "1280x832": 605,
+        "1024x666": 229
+      },
+      "os_types": {
+        "macOS_Tahoe": 1511,
+        "macOS_Sequoia": 906,
+        "Windows_11": 227,
+        "Windows_10": 223
+      },
+      "contextual": {
+        "contextual": 1625,
+        "non_contextual": 1242
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "rendering",
+    "sub_feature_id": "photorealistic-rendering",
+    "sub_feature_name": "Photorealistic rendering of designs with customizable materials",
+    "tag": "op-f360-rendering",
+    "category": "Documentation & Visualization",
+    "total_count": 964,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 141,
+        "1710x1112": 217,
+        "1470x956": 326,
+        "1280x832": 203,
+        "1024x666": 77
+      },
+      "os_types": {
+        "macOS_Tahoe": 508,
+        "macOS_Sequoia": 305,
+        "Windows_11": 76,
+        "Windows_10": 75
+      },
+      "contextual": {
+        "contextual": 547,
+        "non_contextual": 417
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "rendering",
+    "sub_feature_id": "lighting",
+    "sub_feature_name": "lighting",
+    "tag": "op-f360-rendering",
+    "category": "Documentation & Visualization",
+    "total_count": 964,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 140,
+        "1710x1112": 217,
+        "1470x956": 326,
+        "1280x832": 204,
+        "1024x666": 77
+      },
+      "os_types": {
+        "macOS_Tahoe": 508,
+        "macOS_Sequoia": 305,
+        "Windows_11": 76,
+        "Windows_10": 75
+      },
+      "contextual": {
+        "contextual": 546,
+        "non_contextual": 418
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "rendering",
+    "sub_feature_id": "environments",
+    "sub_feature_name": "environments",
+    "tag": "op-f360-rendering",
+    "category": "Documentation & Visualization",
+    "total_count": 964,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 141,
+        "1710x1112": 217,
+        "1470x956": 326,
+        "1280x832": 203,
+        "1024x666": 77
+      },
+      "os_types": {
+        "macOS_Tahoe": 508,
+        "macOS_Sequoia": 304,
+        "Windows_11": 77,
+        "Windows_10": 75
+      },
+      "contextual": {
+        "contextual": 547,
+        "non_contextual": 417
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "animation",
+    "sub_feature_id": "exploded-views",
+    "sub_feature_name": "Creation of exploded views",
+    "tag": "op-f360-animation",
+    "category": "Documentation & Visualization",
+    "total_count": 615,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 90,
+        "1710x1112": 138,
+        "1470x956": 208,
+        "1280x832": 130,
+        "1024x666": 49
+      },
+      "os_types": {
+        "macOS_Tahoe": 324,
+        "macOS_Sequoia": 194,
+        "Windows_11": 49,
+        "Windows_10": 48
+      },
+      "contextual": {
+        "contextual": 349,
+        "non_contextual": 266
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "animation",
+    "sub_feature_id": "assembly-sequences",
+    "sub_feature_name": "assembly sequences",
+    "tag": "op-f360-animation",
+    "category": "Documentation & Visualization",
+    "total_count": 615,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 90,
+        "1710x1112": 138,
+        "1470x956": 207,
+        "1280x832": 130,
+        "1024x666": 50
+      },
+      "os_types": {
+        "macOS_Tahoe": 324,
+        "macOS_Sequoia": 195,
+        "Windows_11": 48,
+        "Windows_10": 48
+      },
+      "contextual": {
+        "contextual": 349,
+        "non_contextual": 266
+      }
+    }
+  },
+  {
+    "tool_id": "fusion-360",
+    "cycle_id": "ace-control-20250721",
+    "feature_id": "animation",
+    "sub_feature_id": "motion-studies",
+    "sub_feature_name": "motion studies",
+    "tag": "op-f360-animation",
+    "category": "Documentation & Visualization",
+    "total_count": 615,
+    "distributions": {
+      "resolutions": {
+        "1920x1200": 89,
+        "1710x1112": 139,
+        "1470x956": 208,
+        "1280x832": 129,
+        "1024x666": 50
+      },
+      "os_types": {
+        "macOS_Tahoe": 324,
+        "macOS_Sequoia": 194,
+        "Windows_11": 49,
+        "Windows_10": 48
+      },
+      "contextual": {
+        "contextual": 348,
+        "non_contextual": 267
+      }
+    }
+  }
+]
+

@@ -1,0 +1,922 @@
+{
+    "tools": [
+      {"id": "github",
+        "name": "GitHub",
+        "category": "coding",
+        "features": {
+          "github-repos": {
+            "id": "github-repos",
+            "name": "Repository Management",
+            "description": "Creating, cloning, and managing repositories"
+          },
+          "github-pr": {
+            "id": "github-pr",
+            "name": "Pull Requests",
+            "description": "Creating and reviewing pull requests"
+          },
+          "github-issues": {
+            "id": "github-issues",
+            "name": "Issues",
+            "description": "Creating and managing issues"
+          },
+          "github-actions": {
+            "id": "github-actions",
+            "name": "GitHub Actions",
+            "description": "Setting up and managing CI/CD workflows"
+          },
+          "github-projects": {
+            "id": "github-projects",
+            "name": "Projects",
+            "description": "Using project boards for task management"
+          },
+          "github-pages": {
+            "id": "github-pages",
+            "name": "GitHub Pages",
+            "description": "Setting up and deploying static websites"
+          },
+          "github-releases": {
+            "id": "github-releases",
+            "name": "Releases",
+            "description": "Creating and managing releases"
+          },
+          "github-wiki": {
+            "id": "github-wiki",
+            "name": "Wiki",
+            "description": "Creating and editing wiki pages"
+          },
+          "github-packages": {
+            "id": "github-packages",
+            "name": "Packages",
+            "description": "Publishing and managing packages"
+          },
+          "github-security": {
+            "id": "github-security",
+            "name": "Security",
+            "description": "Security scanning and vulnerability management"
+          }
+        },
+        "recentEvalCycles": [
+          {
+            "id": 12,
+            "success": 55,
+            "failure": 45,
+            "promptCount": 2120,
+            "timestamp": {"__time": "2024-05-15T00:00:00Z"},
+            "features": {
+              "github-repos": {"success": 54, "failure": 46, "promptCount": 252},
+              "github-pr": {"success": 56, "failure": 44, "promptCount": 227},
+              "github-issues": {"success": 57, "failure": 43, "promptCount": 238},
+              "github-actions": {"success": 54, "failure": 46, "promptCount": 198},
+              "github-projects": {"success": 55, "failure": 45, "promptCount": 212},
+              "github-pages": {"success": 53, "failure": 47, "promptCount": 186},
+              "github-releases": {"success": 54, "failure": 46, "promptCount": 198},
+              "github-wiki": {"success": 52, "failure": 48, "promptCount": 172},
+              "github-packages": {"success": 55, "failure": 45, "promptCount": 212},
+              "github-security": {"success": 56, "failure": 44, "promptCount": 225}
+            }
+          },
+          {
+            "id": 11,
+            "success": 52,
+            "failure": 48,
+            "promptCount": 2000,
+            "timestamp": {"__time": "2024-04-15T00:00:00Z"},
+            "features": {
+              "github-repos": {"success": 51, "failure": 49, "promptCount": 237},
+              "github-pr": {"success": 53, "failure": 47, "promptCount": 214},
+              "github-issues": {"success": 54, "failure": 46, "promptCount": 225},
+              "github-actions": {"success": 51, "failure": 49, "promptCount": 187},
+              "github-projects": {"success": 52, "failure": 48, "promptCount": 200},
+              "github-pages": {"success": 50, "failure": 50, "promptCount": 175},
+              "github-releases": {"success": 51, "failure": 49, "promptCount": 187},
+              "github-wiki": {"success": 49, "failure": 51, "promptCount": 162},
+              "github-packages": {"success": 52, "failure": 48, "promptCount": 200},
+              "github-security": {"success": 53, "failure": 47, "promptCount": 213}
+            }
+          },
+          {
+            "id": 10,
+            "success": 49,
+            "failure": 51,
+            "promptCount": 1880,
+            "timestamp": {"__time": "2024-03-15T00:00:00Z"},
+            "features": {
+              "github-repos": {"success": 48, "failure": 52, "promptCount": 223},
+              "github-pr": {"success": 50, "failure": 50, "promptCount": 201},
+              "github-issues": {"success": 51, "failure": 49, "promptCount": 211},
+              "github-actions": {"success": 48, "failure": 52, "promptCount": 176},
+              "github-projects": {"success": 49, "failure": 51, "promptCount": 188},
+              "github-pages": {"success": 47, "failure": 53, "promptCount": 165},
+              "github-releases": {"success": 48, "failure": 52, "promptCount": 176},
+              "github-wiki": {"success": 46, "failure": 54, "promptCount": 153},
+              "github-packages": {"success": 49, "failure": 51, "promptCount": 188},
+              "github-security": {"success": 50, "failure": 50, "promptCount": 199}
+            }
+          },
+          {
+            "id": 9,
+            "success": 45,
+            "failure": 55,
+            "promptCount": 1760,
+            "timestamp": {"__time": "2024-02-15T00:00:00Z"},
+            "features": {
+              "github-repos": {"success": 44, "failure": 56, "promptCount": 209},
+              "github-pr": {"success": 46, "failure": 54, "promptCount": 188},
+              "github-issues": {"success": 47, "failure": 53, "promptCount": 198},
+              "github-actions": {"success": 44, "failure": 56, "promptCount": 165},
+              "github-projects": {"success": 45, "failure": 55, "promptCount": 176},
+              "github-pages": {"success": 43, "failure": 57, "promptCount": 154},
+              "github-releases": {"success": 44, "failure": 56, "promptCount": 165},
+              "github-wiki": {"success": 42, "failure": 58, "promptCount": 143},
+              "github-packages": {"success": 45, "failure": 55, "promptCount": 176},
+              "github-security": {"success": 46, "failure": 54, "promptCount": 186}
+            }
+          },
+          {
+            "id": 8,
+            "success": 41,
+            "failure": 59,
+            "promptCount": 1640,
+            "timestamp": {"__time": "2024-01-15T00:00:00Z"},
+            "features": {
+              "github-repos": {"success": 40, "failure": 60, "promptCount": 195},
+              "github-pr": {"success": 42, "failure": 58, "promptCount": 175},
+              "github-issues": {"success": 43, "failure": 57, "promptCount": 184},
+              "github-actions": {"success": 40, "failure": 60, "promptCount": 154},
+              "github-projects": {"success": 41, "failure": 59, "promptCount": 164},
+              "github-pages": {"success": 39, "failure": 61, "promptCount": 144},
+              "github-releases": {"success": 40, "failure": 60, "promptCount": 154},
+              "github-wiki": {"success": 38, "failure": 62, "promptCount": 133},
+              "github-packages": {"success": 41, "failure": 59, "promptCount": 164},
+              "github-security": {"success": 42, "failure": 58, "promptCount": 173}
+            }
+          }
+        ]
+      },
+      {"id": "trello",
+        "name": "Trello",
+        "category": "project-management",
+        "features": {
+          "trello-boards": {
+            "id": "trello-boards",
+            "name": "Boards",
+            "description": "Creating and managing boards"
+          },
+          "trello-cards": {
+            "id": "trello-cards",
+            "name": "Cards",
+            "description": "Creating and managing cards"
+          },
+          "trello-lists": {
+            "id": "trello-lists",
+            "name": "Lists",
+            "description": "Organizing cards into lists"
+          },
+          "trello-labels": {
+            "id": "trello-labels",
+            "name": "Labels",
+            "description": "Using color-coded labels for categorization"
+          },
+          "trello-checklists": {
+            "id": "trello-checklists",
+            "name": "Checklists",
+            "description": "Creating and managing checklists within cards"
+          },
+          "trello-attachments": {
+            "id": "trello-attachments",
+            "name": "Attachments",
+            "description": "Adding files and links to cards"
+          },
+          "trello-automation": {
+            "id": "trello-automation",
+            "name": "Automation",
+            "description": "Setting up automated workflows with Butler"
+          },
+          "trello-powerups": {
+            "id": "trello-powerups",
+            "name": "Power-Ups",
+            "description": "Integrating with third-party services"
+          },
+          "trello-calendar": {
+            "id": "trello-calendar",
+            "name": "Calendar View",
+            "description": "Viewing cards in a calendar format"
+          },
+          "trello-teamwork": {
+            "id": "trello-teamwork",
+            "name": "Team Collaboration",
+            "description": "Managing team members and permissions"
+          }
+        },
+        "recentEvalCycles": [
+          {
+            "id": 12,
+            "success": 57,
+            "failure": 43,
+            "promptCount": 2850,
+            "timestamp": {"__time": "2024-05-15T00:00:00Z"},
+            "features": {
+              "trello-boards": {"success": 58, "failure": 42, "promptCount": 333},
+              "trello-cards": {"success": 59, "failure": 41, "promptCount": 347},
+              "trello-lists": {"success": 57, "failure": 43, "promptCount": 322},
+              "trello-labels": {"success": 56, "failure": 44, "promptCount": 261},
+              "trello-checklists": {"success": 58, "failure": 42, "promptCount": 297},
+              "trello-attachments": {"success": 55, "failure": 45, "promptCount": 251},
+              "trello-automation": {"success": 54, "failure": 46, "promptCount": 273},
+              "trello-powerups": {"success": 53, "failure": 47, "promptCount": 238},
+              "trello-calendar": {"success": 56, "failure": 44, "promptCount": 285},
+              "trello-teamwork": {"success": 57, "failure": 43, "promptCount": 243}
+            }
+          },
+          {
+            "id": 11,
+            "success": 54,
+            "failure": 46,
+            "promptCount": 2700,
+            "timestamp": {"__time": "2024-04-15T00:00:00Z"},
+            "features": {
+              "trello-boards": {"success": 55, "failure": 45, "promptCount": 315},
+              "trello-cards": {"success": 56, "failure": 44, "promptCount": 328},
+              "trello-lists": {"success": 54, "failure": 46, "promptCount": 305},
+              "trello-labels": {"success": 53, "failure": 47, "promptCount": 248},
+              "trello-checklists": {"success": 55, "failure": 45, "promptCount": 281},
+              "trello-attachments": {"success": 52, "failure": 48, "promptCount": 238},
+              "trello-automation": {"success": 51, "failure": 49, "promptCount": 259},
+              "trello-powerups": {"success": 50, "failure": 50, "promptCount": 225},
+              "trello-calendar": {"success": 53, "failure": 47, "promptCount": 270},
+              "trello-teamwork": {"success": 54, "failure": 46, "promptCount": 231}
+            }
+          },
+          {
+            "id": 10,
+            "success": 51,
+            "failure": 49,
+            "promptCount": 2550,
+            "timestamp": {"__time": "2024-03-15T00:00:00Z"},
+            "features": {
+              "trello-boards": {"success": 52, "failure": 48, "promptCount": 298},
+              "trello-cards": {"success": 53, "failure": 47, "promptCount": 310},
+              "trello-lists": {"success": 51, "failure": 49, "promptCount": 288},
+              "trello-labels": {"success": 50, "failure": 50, "promptCount": 234},
+              "trello-checklists": {"success": 52, "failure": 48, "promptCount": 266},
+              "trello-attachments": {"success": 49, "failure": 51, "promptCount": 224},
+              "trello-automation": {"success": 48, "failure": 52, "promptCount": 245},
+              "trello-powerups": {"success": 47, "failure": 53, "promptCount": 213},
+              "trello-calendar": {"success": 50, "failure": 50, "promptCount": 255},
+              "trello-teamwork": {"success": 51, "failure": 49, "promptCount": 217}
+            }
+          },
+          {
+            "id": 9,
+            "success": 47,
+            "failure": 53,
+            "promptCount": 2400,
+            "timestamp": {"__time": "2024-02-15T00:00:00Z"},
+            "features": {
+              "trello-boards": {"success": 48, "failure": 52, "promptCount": 280},
+              "trello-cards": {"success": 49, "failure": 51, "promptCount": 292},
+              "trello-lists": {"success": 47, "failure": 53, "promptCount": 271},
+              "trello-labels": {"success": 46, "failure": 54, "promptCount": 220},
+              "trello-checklists": {"success": 48, "failure": 52, "promptCount": 250},
+              "trello-attachments": {"success": 45, "failure": 55, "promptCount": 211},
+              "trello-automation": {"success": 44, "failure": 56, "promptCount": 230},
+              "trello-powerups": {"success": 43, "failure": 57, "promptCount": 200},
+              "trello-calendar": {"success": 46, "failure": 54, "promptCount": 240},
+              "trello-teamwork": {"success": 47, "failure": 53, "promptCount": 206}
+            }
+          },
+          {
+            "id": 8,
+            "success": 43,
+            "failure": 57,
+            "promptCount": 2250,
+            "timestamp": {"__time": "2024-01-15T00:00:00Z"},
+            "features": {
+              "trello-boards": {"success": 44, "failure": 56, "promptCount": 263},
+              "trello-cards": {"success": 45, "failure": 55, "promptCount": 273},
+              "trello-lists": {"success": 43, "failure": 57, "promptCount": 254},
+              "trello-labels": {"success": 42, "failure": 58, "promptCount": 206},
+              "trello-checklists": {"success": 44, "failure": 56, "promptCount": 234},
+              "trello-attachments": {"success": 41, "failure": 59, "promptCount": 198},
+              "trello-automation": {"success": 40, "failure": 60, "promptCount": 216},
+              "trello-powerups": {"success": 39, "failure": 61, "promptCount": 188},
+              "trello-calendar": {"success": 42, "failure": 58, "promptCount": 225},
+              "trello-teamwork": {"success": 43, "failure": 57, "promptCount": 193}
+            }
+          }
+        ]
+      },
+      {"id": "figma",
+        "name": "Figma",
+        "category": "industrial-design",
+        "features": {
+          "figma-components": {
+            "id": "figma-components",
+            "name": "Components",
+            "description": "Creating and managing reusable design elements"
+          },
+          "figma-frames": {
+            "id": "figma-frames",
+            "name": "Frames",
+            "description": "Organizing designs into frames"
+          },
+          "figma-prototyping": {
+            "id": "figma-prototyping",
+            "name": "Prototyping",
+            "description": "Creating interactive prototypes"
+          },
+          "figma-styles": {
+            "id": "figma-styles",
+            "name": "Styles",
+            "description": "Managing colors, text styles, and effects"
+          },
+          "figma-auto-layout": {
+            "id": "figma-auto-layout",
+            "name": "Auto Layout",
+            "description": "Creating responsive layouts"
+          },
+          "figma-constraints": {
+            "id": "figma-constraints",
+            "name": "Constraints",
+            "description": "Setting up constraints for resizing"
+          },
+          "figma-variants": {
+            "id": "figma-variants",
+            "name": "Variants",
+            "description": "Creating component variations"
+          },
+          "figma-collaboration": {
+            "id": "figma-collaboration",
+            "name": "Collaboration",
+            "description": "Real-time collaboration features"
+          },
+          "figma-plugins": {
+            "id": "figma-plugins",
+            "name": "Plugins",
+            "description": "Extending functionality with plugins"
+          },
+          "figma-dev-mode": {
+            "id": "figma-dev-mode",
+            "name": "Dev Mode",
+            "description": "Handoff features for developers"
+          }
+        },
+        "recentEvalCycles": [
+          {
+            "id": 12,
+            "success": 52,
+            "failure": 48,
+            "promptCount": 1600,
+            "timestamp": {"__time": "2024-05-15T00:00:00Z"},
+            "features": {
+              "figma-components": {"success": 54, "failure": 46, "promptCount": 195},
+              "figma-frames": {"success": 53, "failure": 47, "promptCount": 181},
+              "figma-prototyping": {"success": 51, "failure": 49, "promptCount": 165},
+              "figma-styles": {"success": 52, "failure": 48, "promptCount": 172},
+              "figma-auto-layout": {"success": 50, "failure": 50, "promptCount": 158},
+              "figma-constraints": {"success": 51, "failure": 49, "promptCount": 135},
+              "figma-variants": {"success": 49, "failure": 51, "promptCount": 142},
+              "figma-collaboration": {"success": 53, "failure": 47, "promptCount": 165},
+              "figma-plugins": {"success": 50, "failure": 50, "promptCount": 150},
+              "figma-dev-mode": {"success": 52, "failure": 48, "promptCount": 137}
+            }
+          },
+          {
+            "id": 11,
+            "success": 49,
+            "failure": 51,
+            "promptCount": 1500,
+            "timestamp": {"__time": "2024-04-15T00:00:00Z"},
+            "features": {
+              "figma-components": {"success": 51, "failure": 49, "promptCount": 183},
+              "figma-frames": {"success": 50, "failure": 50, "promptCount": 170},
+              "figma-prototyping": {"success": 48, "failure": 52, "promptCount": 155},
+              "figma-styles": {"success": 49, "failure": 51, "promptCount": 162},
+              "figma-auto-layout": {"success": 47, "failure": 53, "promptCount": 148},
+              "figma-constraints": {"success": 48, "failure": 52, "promptCount": 127},
+              "figma-variants": {"success": 46, "failure": 54, "promptCount": 133},
+              "figma-collaboration": {"success": 50, "failure": 50, "promptCount": 155},
+              "figma-plugins": {"success": 47, "failure": 53, "promptCount": 141},
+              "figma-dev-mode": {"success": 49, "failure": 51, "promptCount": 129}
+            }
+          },
+          {
+            "id": 10,
+            "success": 46,
+            "failure": 54,
+            "promptCount": 1400,
+            "timestamp": {"__time": "2024-03-15T00:00:00Z"},
+            "features": {
+              "figma-components": {"success": 48, "failure": 52, "promptCount": 171},
+              "figma-frames": {"success": 47, "failure": 53, "promptCount": 159},
+              "figma-prototyping": {"success": 45, "failure": 55, "promptCount": 145},
+              "figma-styles": {"success": 46, "failure": 54, "promptCount": 151},
+              "figma-auto-layout": {"success": 44, "failure": 56, "promptCount": 139},
+              "figma-constraints": {"success": 45, "failure": 55, "promptCount": 119},
+              "figma-variants": {"success": 43, "failure": 57, "promptCount": 125},
+              "figma-collaboration": {"success": 47, "failure": 53, "promptCount": 145},
+              "figma-plugins": {"success": 44, "failure": 56, "promptCount": 132},
+              "figma-dev-mode": {"success": 46, "failure": 54, "promptCount": 121}
+            }
+          },
+          {
+            "id": 9,
+            "success": 43,
+            "failure": 57,
+            "promptCount": 1300,
+            "timestamp": {"__time": "2024-02-15T00:00:00Z"},
+            "features": {
+              "figma-components": {"success": 45, "failure": 55, "promptCount": 159},
+              "figma-frames": {"success": 44, "failure": 56, "promptCount": 148},
+              "figma-prototyping": {"success": 42, "failure": 58, "promptCount": 135},
+              "figma-styles": {"success": 43, "failure": 57, "promptCount": 141},
+              "figma-auto-layout": {"success": 41, "failure": 59, "promptCount": 129},
+              "figma-constraints": {"success": 42, "failure": 58, "promptCount": 111},
+              "figma-variants": {"success": 40, "failure": 60, "promptCount": 116},
+              "figma-collaboration": {"success": 44, "failure": 56, "promptCount": 135},
+              "figma-plugins": {"success": 41, "failure": 59, "promptCount": 123},
+              "figma-dev-mode": {"success": 43, "failure": 57, "promptCount": 113}
+            }
+          },
+          {
+            "id": 8,
+            "success": 40,
+            "failure": 60,
+            "promptCount": 1200,
+            "timestamp": {"__time": "2024-01-15T00:00:00Z"},
+            "features": {
+              "figma-components": {"success": 42, "failure": 58, "promptCount": 146},
+              "figma-frames": {"success": 41, "failure": 59, "promptCount": 136},
+              "figma-prototyping": {"success": 39, "failure": 61, "promptCount": 124},
+              "figma-styles": {"success": 40, "failure": 60, "promptCount": 130},
+              "figma-auto-layout": {"success": 38, "failure": 62, "promptCount": 119},
+              "figma-constraints": {"success": 39, "failure": 61, "promptCount": 102},
+              "figma-variants": {"success": 37, "failure": 63, "promptCount": 107},
+              "figma-collaboration": {"success": 41, "failure": 59, "promptCount": 124},
+              "figma-plugins": {"success": 38, "failure": 62, "promptCount": 113},
+              "figma-dev-mode": {"success": 40, "failure": 60, "promptCount": 104}
+            }
+          }
+        ]
+      },
+      { "id": "asana",
+        "name": "Asana",
+        "category": "project-management",
+        "features": {
+          "asana-tasks": {
+            "id": "asana-tasks",
+            "name": "Tasks",
+            "description": "Creating and managing tasks"
+          },
+          "asana-projects": {
+            "id": "asana-projects",
+            "name": "Projects",
+            "description": "Organizing work into projects"
+          },
+          "asana-sections": {
+            "id": "asana-sections",
+            "name": "Sections",
+            "description": "Dividing projects into sections"
+          },
+          "asana-portfolios": {
+            "id": "asana-portfolios",
+            "name": "Portfolios",
+            "description": "Monitoring multiple projects"
+          },
+          "asana-timeline": {
+            "id": "asana-timeline",
+            "name": "Timeline",
+            "description": "Visualizing project schedules with Gantt charts"
+          },
+          "asana-boards": {
+            "id": "asana-boards",
+            "name": "Boards",
+            "description": "Kanban-style visualization of work"
+          },
+          "asana-workload": {
+            "id": "asana-workload",
+            "name": "Workload",
+            "description": "Visualizing team capacity"
+          },
+          "asana-forms": {
+            "id": "asana-forms",
+            "name": "Forms",
+            "description": "Creating forms to collect structured data"
+          },
+          "asana-rules": {
+            "id": "asana-rules",
+            "name": "Rules",
+            "description": "Setting up automated workflows"
+          },
+          "asana-reporting": {
+            "id": "asana-reporting",
+            "name": "Reporting",
+            "description": "Getting insights on project progress"
+          }
+        },
+        "recentEvalCycles": [
+          {
+            "id": 12,
+            "success": 56,
+            "failure": 44,
+            "promptCount": 2730,
+            "timestamp": {"__time": "2024-05-15T00:00:00Z"},
+            "features": {
+              "asana-tasks": {"success": 57, "failure": 43, "promptCount": 320},
+              "asana-projects": {"success": 58, "failure": 42, "promptCount": 340},
+              "asana-sections": {"success": 55, "failure": 45, "promptCount": 290},
+              "asana-portfolios": {"success": 54, "failure": 46, "promptCount": 250},
+              "asana-timeline": {"success": 53, "failure": 47, "promptCount": 260},
+              "asana-boards": {"success": 56, "failure": 44, "promptCount": 300},
+              "asana-workload": {"success": 55, "failure": 45, "promptCount": 230},
+              "asana-forms": {"success": 57, "failure": 43, "promptCount": 240},
+              "asana-rules": {"success": 54, "failure": 46, "promptCount": 270},
+              "asana-reporting": {"success": 56, "failure": 44, "promptCount": 230}
+            }
+          },
+          {
+            "id": 11,
+            "success": 53,
+            "failure": 47,
+            "promptCount": 2600,
+            "timestamp": {"__time": "2024-04-15T00:00:00Z"},
+            "features": {
+              "asana-tasks": {"success": 54, "failure": 46, "promptCount": 305},
+              "asana-projects": {"success": 55, "failure": 45, "promptCount": 325},
+              "asana-sections": {"success": 52, "failure": 48, "promptCount": 275},
+              "asana-portfolios": {"success": 51, "failure": 49, "promptCount": 235},
+              "asana-timeline": {"success": 50, "failure": 50, "promptCount": 245},
+              "asana-boards": {"success": 53, "failure": 47, "promptCount": 285},
+              "asana-workload": {"success": 52, "failure": 48, "promptCount": 215},
+              "asana-forms": {"success": 54, "failure": 46, "promptCount": 225},
+              "asana-rules": {"success": 51, "failure": 49, "promptCount": 255},
+              "asana-reporting": {"success": 53, "failure": 47, "promptCount": 215}
+            }
+          },
+          {
+            "id": 10,
+            "success": 50,
+            "failure": 50,
+            "promptCount": 2470,
+            "timestamp": {"__time": "2024-03-15T00:00:00Z"},
+            "features": {
+              "asana-tasks": {"success": 51, "failure": 49, "promptCount": 290},
+              "asana-projects": {"success": 52, "failure": 48, "promptCount": 310},
+              "asana-sections": {"success": 49, "failure": 51, "promptCount": 260},
+              "asana-portfolios": {"success": 48, "failure": 52, "promptCount": 220},
+              "asana-timeline": {"success": 47, "failure": 53, "promptCount": 230},
+              "asana-boards": {"success": 50, "failure": 50, "promptCount": 270},
+              "asana-workload": {"success": 49, "failure": 51, "promptCount": 200},
+              "asana-forms": {"success": 51, "failure": 49, "promptCount": 210},
+              "asana-rules": {"success": 48, "failure": 52, "promptCount": 240},
+              "asana-reporting": {"success": 50, "failure": 50, "promptCount": 200}
+            }
+          },
+          {
+            "id": 9,
+            "success": 46,
+            "failure": 54,
+            "promptCount": 2340,
+            "timestamp": {"__time": "2024-02-15T00:00:00Z"},
+            "features": {
+              "asana-tasks": {"success": 47, "failure": 53, "promptCount": 275},
+              "asana-projects": {"success": 48, "failure": 52, "promptCount": 295},
+              "asana-sections": {"success": 45, "failure": 55, "promptCount": 245},
+              "asana-portfolios": {"success": 44, "failure": 56, "promptCount": 205},
+              "asana-timeline": {"success": 43, "failure": 57, "promptCount": 215},
+              "asana-boards": {"success": 46, "failure": 54, "promptCount": 255},
+              "asana-workload": {"success": 45, "failure": 55, "promptCount": 185},
+              "asana-forms": {"success": 47, "failure": 53, "promptCount": 195},
+              "asana-rules": {"success": 44, "failure": 56, "promptCount": 225},
+              "asana-reporting": {"success": 46, "failure": 54, "promptCount": 185}
+            }
+          },
+          {
+            "id": 8,
+            "success": 42,
+            "failure": 58,
+            "promptCount": 2210,
+            "timestamp": {"__time": "2024-01-15T00:00:00Z"},
+            "features": {
+              "asana-tasks": {"success": 43, "failure": 57, "promptCount": 260},
+              "asana-projects": {"success": 44, "failure": 56, "promptCount": 280},
+              "asana-sections": {"success": 41, "failure": 59, "promptCount": 230},
+              "asana-portfolios": {"success": 40, "failure": 60, "promptCount": 190},
+              "asana-timeline": {"success": 39, "failure": 61, "promptCount": 200},
+              "asana-boards": {"success": 42, "failure": 58, "promptCount": 240},
+              "asana-workload": {"success": 41, "failure": 59, "promptCount": 170},
+              "asana-forms": {"success": 43, "failure": 57, "promptCount": 180},
+              "asana-rules": {"success": 40, "failure": 60, "promptCount": 210},
+              "asana-reporting": {"success": 42, "failure": 58, "promptCount": 170}
+            }
+          }
+        ]
+      },
+      {"id": "sheets",
+        "name": "Google Sheets",
+        "category": "project-management",
+        "features": {
+          "sheets-formulas": {
+            "id": "sheets-formulas",
+            "name": "Formulas",
+            "description": "Using spreadsheet formulas for calculations"
+          },
+          "sheets-charts": {
+            "id": "sheets-charts",
+            "name": "Charts",
+            "description": "Creating visual representations of data"
+          },
+          "sheets-pivot": {
+            "id": "sheets-pivot",
+            "name": "Pivot Tables",
+            "description": "Summarizing and analyzing data"
+          },
+          "sheets-filters": {
+            "id": "sheets-filters",
+            "name": "Filters",
+            "description": "Filtering data based on conditions"
+          },
+          "sheets-formatting": {
+            "id": "sheets-formatting",
+            "name": "Conditional Formatting",
+            "description": "Applying formatting based on cell values"
+          },
+          "sheets-data-validation": {
+            "id": "sheets-data-validation",
+            "name": "Data Validation",
+            "description": "Setting rules for data entry"
+          },
+          "sheets-import": {
+            "id": "sheets-import",
+            "name": "Data Import",
+            "description": "Importing data from various sources"
+          },
+          "sheets-collaboration": {
+            "id": "sheets-collaboration",
+            "name": "Collaboration",
+            "description": "Real-time editing and commenting"
+          },
+          "sheets-scripts": {
+            "id": "sheets-scripts",
+            "name": "Scripts",
+            "description": "Automating tasks with Google Apps Script"
+          },
+          "sheets-queries": {
+            "id": "sheets-queries",
+            "name": "QUERY Function",
+            "description": "SQL-like data querying capabilities"
+          }
+        },
+        "recentEvalCycles": [
+          {
+            "id": 12,
+            "success": 54,
+            "failure": 46,
+            "promptCount": 1950,
+            "timestamp": {"__time": "2024-05-15T00:00:00Z"},
+            "features": {
+              "sheets-formulas": {"success": 56, "failure": 44, "promptCount": 230},
+              "sheets-charts": {"success": 55, "failure": 45, "promptCount": 215},
+              "sheets-pivot": {"success": 53, "failure": 47, "promptCount": 200},
+              "sheets-filters": {"success": 54, "failure": 46, "promptCount": 185},
+              "sheets-formatting": {"success": 52, "failure": 48, "promptCount": 190},
+              "sheets-data-validation": {"success": 53, "failure": 47, "promptCount": 175},
+              "sheets-import": {"success": 55, "failure": 45, "promptCount": 210},
+              "sheets-collaboration": {"success": 55, "failure": 45, "promptCount": 195},
+              "sheets-scripts": {"success": 52, "failure": 48, "promptCount": 170},
+              "sheets-queries": {"success": 54, "failure": 46, "promptCount": 180}
+            }
+          },
+          {
+            "id": 11,
+            "success": 51,
+            "failure": 49,
+            "promptCount": 1840,
+            "timestamp": {"__time": "2024-04-15T00:00:00Z"},
+            "features": {
+              "sheets-formulas": {"success": 53, "failure": 47, "promptCount": 217},
+              "sheets-charts": {"success": 52, "failure": 48, "promptCount": 202},
+              "sheets-pivot": {"success": 50, "failure": 50, "promptCount": 187},
+              "sheets-filters": {"success": 51, "failure": 49, "promptCount": 172},
+              "sheets-formatting": {"success": 49, "failure": 51, "promptCount": 177},
+              "sheets-data-validation": {"success": 50, "failure": 50, "promptCount": 162},
+              "sheets-import": {"success": 52, "failure": 48, "promptCount": 197},
+              "sheets-collaboration": {"success": 52, "failure": 48, "promptCount": 182},
+              "sheets-scripts": {"success": 49, "failure": 51, "promptCount": 157},
+              "sheets-queries": {"success": 51, "failure": 49, "promptCount": 167}
+            }
+          },
+          {
+            "id": 10,
+            "success": 48,
+            "failure": 52,
+            "promptCount": 1730,
+            "timestamp": {"__time": "2024-03-15T00:00:00Z"},
+            "features": {
+              "sheets-formulas": {"success": 50, "failure": 50, "promptCount": 204},
+              "sheets-charts": {"success": 49, "failure": 51, "promptCount": 189},
+              "sheets-pivot": {"success": 47, "failure": 53, "promptCount": 174},
+              "sheets-filters": {"success": 48, "failure": 52, "promptCount": 159},
+              "sheets-formatting": {"success": 46, "failure": 54, "promptCount": 164},
+              "sheets-data-validation": {"success": 47, "failure": 53, "promptCount": 149},
+              "sheets-import": {"success": 49, "failure": 51, "promptCount": 184},
+              "sheets-collaboration": {"success": 49, "failure": 51, "promptCount": 169},
+              "sheets-scripts": {"success": 46, "failure": 54, "promptCount": 144},
+              "sheets-queries": {"success": 48, "failure": 52, "promptCount": 154}
+            }
+          },
+          {
+            "id": 9,
+            "success": 44,
+            "failure": 56,
+            "promptCount": 1620,
+            "timestamp": {"__time": "2024-02-15T00:00:00Z"},
+            "features": {
+              "sheets-formulas": {"success": 46, "failure": 54, "promptCount": 191},
+              "sheets-charts": {"success": 45, "failure": 55, "promptCount": 176},
+              "sheets-pivot": {"success": 43, "failure": 57, "promptCount": 161},
+              "sheets-filters": {"success": 44, "failure": 56, "promptCount": 146},
+              "sheets-formatting": {"success": 42, "failure": 58, "promptCount": 151},
+              "sheets-data-validation": {"success": 43, "failure": 57, "promptCount": 136},
+              "sheets-import": {"success": 45, "failure": 55, "promptCount": 171},
+              "sheets-collaboration": {"success": 45, "failure": 55, "promptCount": 156},
+              "sheets-scripts": {"success": 42, "failure": 58, "promptCount": 131},
+              "sheets-queries": {"success": 44, "failure": 56, "promptCount": 141}
+            }
+          },
+          {
+            "id": 8,
+            "success": 40,
+            "failure": 60,
+            "promptCount": 1510,
+            "timestamp": {"__time": "2024-01-15T00:00:00Z"},
+            "features": {
+              "sheets-formulas": {"success": 42, "failure": 58, "promptCount": 178},
+              "sheets-charts": {"success": 41, "failure": 59, "promptCount": 163},
+              "sheets-pivot": {"success": 39, "failure": 61, "promptCount": 148},
+              "sheets-filters": {"success": 40, "failure": 60, "promptCount": 133},
+              "sheets-formatting": {"success": 38, "failure": 62, "promptCount": 138},
+              "sheets-data-validation": {"success": 39, "failure": 61, "promptCount": 123},
+              "sheets-import": {"success": 41, "failure": 59, "promptCount": 158},
+              "sheets-collaboration": {"success": 41, "failure": 59, "promptCount": 143},
+              "sheets-scripts": {"success": 38, "failure": 62, "promptCount": 118},
+              "sheets-queries": {"success": 40, "failure": 60, "promptCount": 128}
+            }
+          }
+        ]
+      },
+      {"id": "blender",
+        "name": "Blender",
+        "category": "industrial-design",
+        "features": {
+          "blender-modeling": {
+            "id": "blender-modeling",
+            "name": "3D Modeling",
+            "description": "Creating 3D models from scratch"
+          },
+          "blender-animation": {
+            "id": "blender-animation",
+            "name": "Animation",
+            "description": "Animating 3D models and scenes"
+          },
+          "blender-rendering": {
+            "id": "blender-rendering",
+            "name": "Rendering",
+            "description": "Creating high-quality images and animations"
+          },
+          "blender-sculpting": {
+            "id": "blender-sculpting",
+            "name": "Sculpting",
+            "description": "Digital sculpting tools"
+          },
+          "blender-particles": {
+            "id": "blender-particles",
+            "name": "Particles",
+            "description": "Creating particle effects"
+          },
+          "blender-simulation": {
+            "id": "blender-simulation",
+            "name": "Physics Simulation",
+            "description": "Simulating cloth, fluid, and rigid bodies"
+          },
+          "blender-shader": {
+            "id": "blender-shader",
+            "name": "Shader Editor",
+            "description": "Creating and editing materials"
+          },
+          "blender-compositor": {
+            "id": "blender-compositor",
+            "name": "Compositor",
+            "description": "Post-processing rendered images"
+          },
+          "blender-grease-pencil": {
+            "id": "blender-grease-pencil",
+            "name": "Grease Pencil",
+            "description": "2D animation tools"
+          },
+          "blender-geometry-nodes": {
+            "id": "blender-geometry-nodes",
+            "name": "Geometry Nodes",
+            "description": "Procedural modeling with nodes"
+          }
+        },
+        "recentEvalCycles": [
+          {
+            "id": 12,
+            "success": 51,
+            "failure": 49,
+            "promptCount": 1500,
+            "timestamp": {"__time": "2024-05-15T00:00:00Z"},
+            "features": {
+              "blender-modeling": {"success": 53, "failure": 47, "promptCount": 180},
+              "blender-animation": {"success": 52, "failure": 48, "promptCount": 170},
+              "blender-rendering": {"success": 50, "failure": 50, "promptCount": 165},
+              "blender-sculpting": {"success": 51, "failure": 49, "promptCount": 155},
+              "blender-particles": {"success": 49, "failure": 51, "promptCount": 140},
+              "blender-simulation": {"success": 48, "failure": 52, "promptCount": 145},
+              "blender-shader": {"success": 50, "failure": 50, "promptCount": 150},
+              "blender-compositor": {"success": 51, "failure": 49, "promptCount": 135},
+              "blender-grease-pencil": {"success": 53, "failure": 47, "promptCount": 125},
+              "blender-geometry-nodes": {"success": 49, "failure": 51, "promptCount": 135}
+            }
+          },
+          {
+            "id": 11,
+            "success": 48,
+            "failure": 52,
+            "promptCount": 1410,
+            "timestamp": {"__time": "2024-04-15T00:00:00Z"},
+            "features": {
+              "blender-modeling": {"success": 50, "failure": 50, "promptCount": 169},
+              "blender-animation": {"success": 49, "failure": 51, "promptCount": 159},
+              "blender-rendering": {"success": 47, "failure": 53, "promptCount": 154},
+              "blender-sculpting": {"success": 48, "failure": 52, "promptCount": 144},
+              "blender-particles": {"success": 46, "failure": 54, "promptCount": 129},
+              "blender-simulation": {"success": 45, "failure": 55, "promptCount": 134},
+              "blender-shader": {"success": 47, "failure": 53, "promptCount": 139},
+              "blender-compositor": {"success": 48, "failure": 52, "promptCount": 124},
+              "blender-grease-pencil": {"success": 50, "failure": 50, "promptCount": 114},
+              "blender-geometry-nodes": {"success": 46, "failure": 54, "promptCount": 124}
+            }
+          },
+          {
+            "id": 10,
+            "success": 45,
+            "failure": 55,
+            "promptCount": 1320,
+            "timestamp": {"__time": "2024-03-15T00:00:00Z"},
+            "features": {
+              "blender-modeling": {"success": 47, "failure": 53, "promptCount": 158},
+              "blender-animation": {"success": 46, "failure": 54, "promptCount": 148},
+              "blender-rendering": {"success": 44, "failure": 56, "promptCount": 143},
+              "blender-sculpting": {"success": 45, "failure": 55, "promptCount": 133},
+              "blender-particles": {"success": 43, "failure": 57, "promptCount": 118},
+              "blender-simulation": {"success": 42, "failure": 58, "promptCount": 123},
+              "blender-shader": {"success": 44, "failure": 56, "promptCount": 128},
+              "blender-compositor": {"success": 45, "failure": 55, "promptCount": 113},
+              "blender-grease-pencil": {"success": 47, "failure": 53, "promptCount": 103},
+              "blender-geometry-nodes": {"success": 43, "failure": 57, "promptCount": 113}
+            }
+          },
+          {
+            "id": 9,
+            "success": 41,
+            "failure": 59,
+            "promptCount": 1230,
+            "timestamp": {"__time": "2024-02-15T00:00:00Z"},
+            "features": {
+              "blender-modeling": {"success": 43, "failure": 57, "promptCount": 147},
+              "blender-animation": {"success": 42, "failure": 58, "promptCount": 137},
+              "blender-rendering": {"success": 40, "failure": 60, "promptCount": 132},
+              "blender-sculpting": {"success": 41, "failure": 59, "promptCount": 122},
+              "blender-particles": {"success": 39, "failure": 61, "promptCount": 107},
+              "blender-simulation": {"success": 38, "failure": 62, "promptCount": 112},
+              "blender-shader": {"success": 40, "failure": 60, "promptCount": 117},
+              "blender-compositor": {"success": 41, "failure": 59, "promptCount": 102},
+              "blender-grease-pencil": {"success": 43, "failure": 57, "promptCount": 92},
+              "blender-geometry-nodes": {"success": 39, "failure": 61, "promptCount": 102}
+            }
+          },
+          {
+            "id": 8,
+            "success": 37,
+            "failure": 63,
+            "promptCount": 1140,
+            "timestamp": {"__time": "2024-01-15T00:00:00Z"},
+            "features": {
+              "blender-modeling": {"success": 39, "failure": 61, "promptCount": 136},
+              "blender-animation": {"success": 38, "failure": 62, "promptCount": 126},
+              "blender-rendering": {"success": 36, "failure": 64, "promptCount": 121},
+              "blender-sculpting": {"success": 37, "failure": 63, "promptCount": 111},
+              "blender-particles": {"success": 35, "failure": 65, "promptCount": 96},
+              "blender-simulation": {"success": 34, "failure": 66, "promptCount": 101},
+              "blender-shader": {"success": 36, "failure": 64, "promptCount": 106},
+              "blender-compositor": {"success": 37, "failure": 63, "promptCount": 91},
+              "blender-grease-pencil": {"success": 39, "failure": 61, "promptCount": 81},
+              "blender-geometry-nodes": {"success": 35, "failure": 65, "promptCount": 91}
+            }
+          }
+        ]
+      }
+    ]
+  }

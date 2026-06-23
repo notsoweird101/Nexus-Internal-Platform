@@ -1,0 +1,19 @@
+{
+  "invitedUsers": {
+    "aditya-verma-admin": {
+      "email": "aditya.verma@softage.ai",
+      "name": "Aditya Verma",
+      "type": "ADMIN",
+      "access": "Forum",
+      "status": "Pending",
+      "project": "Nexus",
+      "invitedAt": "2026-06-06",
+      "joiningdate": "-",
+      "profileImage": "",
+      "isOnline": false,
+      "lastSeen": 0,
+      "boards": [],
+      "permissions": []
+    }
+  }
+}

@@ -1,0 +1,131 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ────────────────────────────────────────────────────────────
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(field) {
+      return request.auth.uid == resource.data[field];
+    }
+
+    function isCreating() {
+      return !exists(request.path);
+    }
+
+    // ── Boards ─────────────────────────────────────────────────────────────
+    // NOTE: The app uses a custom invitedUserKey (e.g. "aditya-verma-admin")
+    // as userId — NOT the Firebase Auth UID. Membership filtering is enforced
+    // at the application layer via query where-clauses. Authentication is the
+    // security gate here (only invited users can authenticate).
+    match /boards/{boardId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated();
+
+      match /lists/{listId} {
+        allow read, write: if isAuthenticated();
+      }
+
+      match /tasks/{taskId} {
+        allow read, write: if isAuthenticated();
+
+        match /comments/{commentId} {
+          allow read, create: if isAuthenticated();
+          allow update, delete: if isAuthenticated() &&
+            request.auth.token.email != null;
+        }
+      }
+    }
+
+    // ── Teams ──────────────────────────────────────────────────────────────
+    // NOTE: Same as boards — the app uses invitedUserKey (e.g. "aditya-verma-admin")
+    // as the team representative / member ID, NOT the Firebase Auth UID. Auth UID
+    // checks will never match, so authentication is the security gate.
+    match /teams/{teamId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated();
+
+      match /evaluations/{evalId} {
+        allow read: if isAuthenticated();
+        allow write: if isAuthenticated();
+      }
+    }
+
+    match /teamStats/{statId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    match /team-tasks/{taskId} {
+      allow read, write: if isAuthenticated();
+
+      match /comments/{commentId} {
+        allow read, create: if isAuthenticated();
+        allow update, delete: if isAuthenticated();
+      }
+    }
+
+    // Legacy top-level collection kept for backward compat
+    match /team-task-comments/{commentId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated();
+    }
+
+    // ── Forum posts (postshift) ─────────────────────────────────────────────
+    match /postshift/{postId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && (
+        isOwner('authorId') ||
+        isCreating()
+      );
+      allow delete: if isAuthenticated() && isOwner('authorId');
+    }
+
+    // ── Forum categories (forumshift) ───────────────────────────────────────
+    match /forumshift/{categoryId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+
+      match /forums/{forumId} {
+        allow read: if isAuthenticated();
+        allow write: if isAuthenticated();
+      }
+    }
+
+    // ── Comments ────────────────────────────────────────────────────────────
+    match /comments/{commentId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated() && isOwner('authorId');
+    }
+
+    // ── Data progression ────────────────────────────────────────────────────
+    match /data-progression-featurewise/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    match /data-progression-subfeaturewise/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ── Evals ───────────────────────────────────────────────────────────────
+    match /Evals/{evalId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ── Default: deny everything else ───────────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

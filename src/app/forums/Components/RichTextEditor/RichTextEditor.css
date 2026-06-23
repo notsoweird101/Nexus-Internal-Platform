@@ -1,0 +1,376 @@
+/* RichTextEditor.css - Complete solution for both edit and display modes */
+
+/* ===== UNIVERSAL ALIGNMENT STYLES ===== */
+/* These styles apply both in the editor and when content is posted elsewhere */
+
+/* Core alignment classes for both editor and displayed content */
+.ql-align-center {
+    text-align: center !important;
+  }
+  
+  .ql-align-right {
+    text-align: right !important;
+  }
+  
+  .ql-align-justify {
+    text-align: justify !important;
+  }
+  
+  /* Editor-specific alignment classes (extra specificity) */
+  .ql-editor .ql-align-center {
+    text-align: center !important;
+  }
+  
+  .ql-editor .ql-align-right {
+    text-align: right !important;
+  }
+  
+  .ql-editor .ql-align-justify {
+    text-align: justify !important;
+  }
+  
+  /* ===== Z-INDEX AND DROPDOWN HANDLING ===== */
+  .ql-toolbar .ql-picker-options,
+  .ql-tooltip {
+    z-index: 9999 !important;
+    background-color: #27272a !important;
+    /* zinc-800 */
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    border-radius: 4px !important;
+  }
+  
+  /* Ensure toolbar is also at high z-index */
+  .ql-toolbar {
+    z-index: 1000 !important;
+    position: relative;
+  }
+  
+  /* ===== TOOLBAR STYLING ===== */
+  .ql-toolbar.ql-snow {
+    background-color: #18181b;
+    /* Match zinc-900 */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    padding: 8px 12px;
+    transition: border-color 0.2s ease;
+  }
+  
+  /* Toolbar buttons styling */
+  .ql-toolbar.ql-snow .ql-formats button {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  
+  .ql-toolbar.ql-snow .ql-formats button:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+  
+  .ql-toolbar.ql-snow .ql-formats button.ql-active {
+    color: #a78bfa;
+    /* violet-400 */
+    background-color: rgba(167, 139, 250, 0.1);
+    border-radius: 3px;
+  }
+  
+  /* Dropdown text color */
+  .ql-snow .ql-picker {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .ql-snow .ql-picker:hover .ql-picker-label {
+    color: white;
+  }
+  
+  .ql-snow .ql-picker-options .ql-picker-item:hover {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .ql-snow .ql-picker-options .ql-picker-item.ql-selected {
+    color: #a78bfa;
+    /* violet-400 */
+  }
+  
+  /* ===== EDITOR CONTAINER STYLING ===== */
+  .ql-container.ql-snow {
+    background-color: #18181b;
+    /* Match zinc-900 */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: none;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    font-size: 15px;
+    line-height: 1.6;
+    transition: border-color 0.2s ease;
+  }
+  
+  /* ===== EDITOR CONTENT STYLING ===== */
+  .ql-editor {
+    /* padding: 12px 15px; */
+    color: rgba(255, 255, 255, 0.9);
+    position: relative;
+  }
+  
+  
+  .ql-editor h1 {
+    font-size: 1.8em;
+    margin-top: 1em;
+    margin-bottom: 0.6em;
+    font-weight: 300;
+  }
+  
+  .ql-editor h2 {
+    font-size: 1.4em;
+    margin-top: 0.8em;
+    margin-bottom: 0.5em;
+    font-weight: 300;
+  }
+  
+  .ql-editor blockquote {
+    border-left: 3px solid rgba(167, 139, 250, 0.6);
+    /* violet-400 at 60% */
+    padding-left: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+  }
+  
+  .ql-editor a {
+    color: #a78bfa;
+    /* violet-400 */
+    text-decoration: none;
+  }
+  
+  .ql-editor a:hover {
+    text-decoration: underline;
+  }
+  
+  /* ===== PLACEHOLDER STYLING ===== */
+  .ql-editor.ql-blank::before {
+    color: rgba(255, 255, 255, 0.3);
+    font-style: normal;
+    transition: color 0.2s ease;
+  }
+  
+  /* Focus styles */
+  .quill-editor-container:focus-within .ql-toolbar.ql-snow,
+  .quill-editor-container:focus-within .ql-container.ql-snow {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .quill-editor-container:focus-within .ql-editor.ql-blank::before {
+    color: rgba(255, 255, 255, 0.4);
+  }
+  
+  /* ===== TITLE EDITOR SPECIFIC STYLING ===== */
+  .title-editor .ql-editor {
+    font-size: 18px;
+    font-weight: 300;
+    padding: 10px 14px;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 42px !important;
+    overflow: hidden !important;
+    /* Prevent scrolling in title */
+  }
+  
+  /* Fix title editor placeholder positioning */
+  .title-editor .ql-editor.ql-blank::before {
+    position: fixed !important;
+    display: inline !important;
+    left: auto !important;
+    right: auto !important;
+  }
+  
+  /* Hide toolbar for title editor */
+  .title-editor~.ql-toolbar {
+    display: none;
+  }
+  
+  /* ===== POST TEXT EDITOR SPECIFIC STYLING ===== */
+  /* Key styles for scroll functionality */
+  .post-editor .ql-container {
+    height: calc(100% - 42px);
+    /* Subtract toolbar height */
+  }
+  
+  .post-editor .ql-editor {
+    overflow-y: auto !important;
+    /* Enable scrolling */
+    /* max-height: 0% !important; */
+    /* Take full height of container */
+    min-height: 70px !important;
+    /* Ensure minimum height */
+  }
+  
+  /* Ensure container has proper dimensions */
+  .quill-editor-container {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* For postTextEditor, ensure scroll works properly */
+  #editor-postTextEditor {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  #editor-postTextEditor .ql-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  #editor-postTextEditor .ql-editor {
+    flex: 1;
+    overflow-y: auto !important;
+  }
+  
+  /* ===== SCROLLBAR STYLING ===== */
+  .ql-editor::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .ql-editor::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+  }
+  
+  .ql-editor::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+  
+  .ql-editor::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  
+  /* ===== LINK TOOLTIP STYLING ===== */
+  .ql-tooltip {
+    background-color: #27272a !important;
+    /* zinc-800 */
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 4px !important;
+    padding: 8px !important;
+  }
+  
+  .ql-tooltip input[type=text] {
+    background-color: #3f3f46 !important;
+    /* zinc-700 */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 3px !important;
+    color: white !important;
+    padding: 4px 8px !important;
+  }
+  
+  .ql-tooltip a.ql-action,
+  .ql-tooltip a.ql-remove {
+    color: #a78bfa !important;
+    /* violet-400 */
+  }
+  
+  /* ===== ERROR STATE STYLING ===== */
+  .quill-editor-container.error .ql-toolbar.ql-snow,
+  .quill-editor-container.error .ql-container.ql-snow {
+    border-color: rgba(248, 113, 113, 0.4) !important;
+    /* red-400 at 40% */
+  }
+  
+  .quill-editor-container.error .ql-editor.ql-blank::before {
+    color: rgba(248, 113, 113, 0.5) !important;
+    /* red-400 at 50% */
+  }
+  
+  /* ===== TITLE EDITOR SPECIFIC STYLING ===== */
+  .title-editor .ql-editor {
+    font-size: 18px;
+    font-weight: 300;
+    padding: 10px 14px;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 42px !important;
+    overflow: hidden !important;
+    line-height: 1.4;
+    height: 100%;
+  }
+  
+  .ql-editor.ql-blank::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  
+  /* Fix title editor placeholder positioning and alignment */
+  .title-editor .ql-editor.ql-blank::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-style: normal;
+    font-size: 18px;
+    font-weight: 300;
+    white-space: nowrap;
+  }
+  
+  /* Ensure cursor aligns vertically */
+  .title-editor .ql-editor>* {
+    margin: 0 !important;
+    align-self: center;
+  }
+  
+  /* ===== HIDE SCROLLBAR VISUALLY (but keep it functional) ===== */
+  .hide-scrollbar {
+    scrollbar-width: none;        /* Firefox */
+    -ms-overflow-style: none;     /* Internet Explorer/Edge */
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;                /* Chrome, Safari, Opera */
+  }
+  
+  /* ===== ALIGN BUTTON ACTIVE STATE ===== */
+  .ql-snow .ql-picker.ql-align .ql-picker-label[data-value="center"]::before,
+  .ql-snow .ql-picker.ql-align .ql-picker-item[data-value="center"]::before {
+    text-align: center !important;
+  }
+  
+  .ql-snow .ql-picker.ql-align .ql-picker-label[data-value="right"]::before,
+  .ql-snow .ql-picker.ql-align .ql-picker-item[data-value="right"]::before {
+    text-align: right !important;
+  }
+  
+  .ql-snow .ql-picker.ql-align .ql-picker-label[data-value="justify"]::before,
+  .ql-snow .ql-picker.ql-align .ql-picker-item[data-value="justify"]::before {
+    text-align: justify !important;
+  }
+  
+  /* ===== GLOBAL STYLES FOR POSTED CONTENT ===== */
+  /* Styles that apply outside the editor, to posted content */
+  /* These styles need to be included in your global CSS or component that renders posted content */
+  .posted-content .ql-align-center {
+    text-align: center !important;
+  }
+  
+  .posted-content .ql-align-right {
+    text-align: right !important;
+  }
+  
+  .posted-content .ql-align-justify {
+    text-align: justify !important;
+  }

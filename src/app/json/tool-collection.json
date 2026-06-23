@@ -1,0 +1,285 @@
+{
+  "tool_id": "fusion-360",
+  "tool_name": "Fusion 360",
+  "tool_tag": "tool-fusion",
+  "features": [
+    {
+      "feature_id": "sketching",
+      "feature_name": "Sketching",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "2d-sketching", "sub_feature_name": "2D sketching" },
+        { "sub_feature_id": "constraints", "sub_feature_name": "constraints" },
+        { "sub_feature_id": "dimensions", "sub_feature_name": "dimensions" },
+        { "sub_feature_id": "splines", "sub_feature_name": "splines" },
+        { "sub_feature_id": "text", "sub_feature_name": "text" },
+        { "sub_feature_id": "project-geometry", "sub_feature_name": "project geometry" }
+      ]
+    },
+    {
+      "feature_id": "parametric-modeling",
+      "feature_name": "Parametric Modeling",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "history-based-modeling", "sub_feature_name": "History-based feature modeling (extrude, revolve, sweep, loft)" },
+        { "sub_feature_id": "parameters", "sub_feature_name": "parameters" },
+        { "sub_feature_id": "equations", "sub_feature_name": "equations" }
+      ]
+    },
+    {
+      "feature_id": "freeform-modeling",
+      "feature_name": "Freeform Modeling",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "t-spline-sculpting", "sub_feature_name": "T-Spline sculpting for creating complex organic shapes and surfaces" }
+      ]
+    },
+    {
+      "feature_id": "surface-modeling",
+      "feature_name": "Surface Modeling",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "advanced-surfacing-tools", "sub_feature_name": "Advanced surfacing tools for creating and editing complex surfaces (patch, loft, etc.)" }
+      ]
+    },
+    {
+      "feature_id": "direct-modeling",
+      "feature_name": "Direct Modeling",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "push-pull-move-face", "sub_feature_name": "Push-pull and move-face functionalities for quick edits of both native and imported geometry" }
+      ]
+    },
+    {
+      "feature_id": "assembly-modeling",
+      "feature_name": "Assembly Modeling",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "bottom-up-top-down-design", "sub_feature_name": "Bottom-up and top-down assembly design" },
+        { "sub_feature_id": "joints-motion-studies", "sub_feature_name": "joints and motion studies" },
+        { "sub_feature_id": "component-management", "sub_feature_name": "component management" }
+      ]
+    },
+    {
+      "feature_id": "sheet-metal",
+      "feature_name": "Sheet Metal",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "creating-unfolding-tools", "sub_feature_name": "Tools for creating and unfolding sheet metal components" },
+        { "sub_feature_id": "flange", "sub_feature_name": "flange" },
+        { "sub_feature_id": "bend", "sub_feature_name": "bend" },
+        { "sub_feature_id": "flat-pattern-creation", "sub_feature_name": "flat pattern creation" }
+      ]
+    },
+    {
+      "feature_id": "mesh-modeling",
+      "feature_name": "Mesh Modeling",
+      "category": "Design & 3D Modeling",
+      "subfeatures": [
+        { "sub_feature_id": "repairing-mesh", "sub_feature_name": "Tools for repairing mesh files (STL, OBJ)" },
+        { "sub_feature_id": "editing-mesh", "sub_feature_name": "editing mesh files" },
+        { "sub_feature_id": "manipulating-mesh", "sub_feature_name": "manipulating mesh files" }
+      ]
+    },
+    {
+      "feature_id": "generative-design",
+      "feature_name": "Generative Design",
+      "category": "Engineering & Simulation",
+      "subfeatures": [
+        { "sub_feature_id": "ai-powered-design-exploration", "sub_feature_name": "AI-powered design exploration to generate multiple design outcomes based on constraints and manufacturing processes" }
+      ]
+    },
+    {
+      "feature_id": "simulation",
+      "feature_name": "Simulation (FEA)",
+      "category": "Engineering & Simulation",
+      "subfeatures": [
+        { "sub_feature_id": "static-stress-analysis", "sub_feature_name": "Static and non-linear stress analysis" },
+        { "sub_feature_id": "modal-frequency", "sub_feature_name": "modal frequency" },
+        { "sub_feature_id": "thermal-analysis", "sub_feature_name": "thermal and thermal stress analysis" },
+        { "sub_feature_id": "structural-buckling", "sub_feature_name": "structural buckling" }
+      ]
+    },
+    {
+      "feature_id": "electronics-cooling",
+      "feature_name": "Electronics Cooling",
+      "category": "Engineering & Simulation",
+      "subfeatures": [
+        { "sub_feature_id": "heat-dissipation-simulation", "sub_feature_name": "Simulation tools to analyze and manage heat dissipation in electronic components" }
+      ]
+    },
+    {
+      "feature_id": "event-simulation",
+      "feature_name": "Event Simulation",
+      "category": "Engineering & Simulation",
+      "subfeatures": [
+        { "sub_feature_id": "impact-analysis", "sub_feature_name": "Analysis of how a design withstands impacts and other dynamic events" }
+      ]
+    },
+    {
+      "feature_id": "shape-optimization",
+      "feature_name": "Shape Optimization",
+      "category": "Engineering & Simulation",
+      "subfeatures": [
+        { "sub_feature_id": "topology-optimization", "sub_feature_name": "Topology optimization to lighten components while maintaining structural integrity" }
+      ]
+    },
+    {
+      "feature_id": "schematic-design",
+      "feature_name": "Schematic Design",
+      "category": "Electronics (ECAD)",
+      "subfeatures": [
+        { "sub_feature_id": "logical-electronic-schematics", "sub_feature_name": "Creation of logical electronic schematics with a comprehensive library of components" }
+      ]
+    },
+    {
+      "feature_id": "pcb-layout",
+      "feature_name": "PCB Layout",
+      "category": "Electronics (ECAD)",
+      "subfeatures": [
+        { "sub_feature_id": "2d-3d-pcb-design", "sub_feature_name": "2D and 3D printed circuit board layout and design" }
+      ]
+    },
+    {
+      "feature_id": "component-libraries",
+      "feature_name": "Component Libraries",
+      "category": "Electronics (ECAD)",
+      "subfeatures": [
+        { "sub_feature_id": "electronic-components-library", "sub_feature_name": "Access to a vast library of electronic components and the ability to create custom parts" }
+      ]
+    },
+    {
+      "feature_id": "mcad-ecad-integration",
+      "feature_name": "MCAD-ECAD Integration",
+      "category": "Electronics (ECAD)",
+      "subfeatures": [
+        { "sub_feature_id": "mechanical-electronic-integration", "sub_feature_name": "Seamless integration between mechanical and electronic designs to ensure proper fit and form" }
+      ]
+    },
+    {
+      "feature_id": "spice-simulation",
+      "feature_name": "SPICE Simulation",
+      "category": "Electronics (ECAD)",
+      "subfeatures": [
+        { "sub_feature_id": "electronic-circuit-simulation", "sub_feature_name": "Simulation of electronic circuit behavior to validate performance" }
+      ]
+    },
+    {
+      "feature_id": "axis-milling",
+      "feature_name": "2.5 & 3-Axis Milling and 4 & 5-Axis Milling",
+      "category": "Manufacturing (CAM)",
+      "subfeatures": [
+        { "sub_feature_id": "standard-cnc-toolpath", "sub_feature_name": "Toolpath generation for standard CNC machining operations" },
+        { "sub_feature_id": "multi-axis-toolpath", "sub_feature_name": "Simultaneous multi-axis toolpaths for machining complex geometries" }
+      ]
+    },
+    {
+      "feature_id": "turning",
+      "feature_name": "Turning",
+      "category": "Manufacturing (CAM)",
+      "subfeatures": [
+        { "sub_feature_id": "lathe-toolpath", "sub_feature_name": "Toolpath generation for lathes and turning centers" }
+      ]
+    },
+    {
+      "feature_id": "additive-manufacturing",
+      "feature_name": "Additive Manufacturing",
+      "category": "Manufacturing (CAM)",
+      "subfeatures": [
+        { "sub_feature_id": "fff-toolpath", "sub_feature_name": "Fused Filament Fabrication (FFF) toolpath generation and simulation" },
+        { "sub_feature_id": "sls-toolpath", "sub_feature_name": "Selective Laser Sintering (SLS) toolpath generation and simulation" }
+      ]
+    },
+    {
+      "feature_id": "nesting-fabrication",
+      "feature_name": "Nesting & Fabrication",
+      "category": "Manufacturing (CAM)",
+      "subfeatures": [
+        { "sub_feature_id": "automatic-arrangement", "sub_feature_name": "Automatic arrangement of parts on a sheet for optimal material usage" }
+      ]
+    },
+    {
+      "feature_id": "probing-inspection",
+      "feature_name": "Probing & Inspection",
+      "category": "Manufacturing (CAM)",
+      "subfeatures": [
+        { "sub_feature_id": "measurement-verification", "sub_feature_name": "In-process measurement and quality verification" }
+      ]
+    },
+    {
+      "feature_id": "cloud-collaboration",
+      "feature_name": "Cloud-based Collaboration",
+      "category": "Data Management & Collaboration",
+      "subfeatures": [
+        { "sub_feature_id": "real-time-sharing", "sub_feature_name": "Real-time project sharing" },
+        { "sub_feature_id": "version-control", "sub_feature_name": "version control" },
+        { "sub_feature_id": "commenting", "sub_feature_name": "commenting for team collaboration" }
+      ]
+    },
+    {
+      "feature_id": "data-management",
+      "feature_name": "Data Management",
+      "category": "Data Management & Collaboration",
+      "subfeatures": [
+        { "sub_feature_id": "project-organization", "sub_feature_name": "Integrated project and data organization within the Fusion 360 environment" },
+        { "sub_feature_id": "inspect", "sub_feature_name": "Inspect" }
+      ]
+    },
+    {
+      "feature_id": "file-import-export",
+      "feature_name": "File Import/Export",
+      "category": "Data Management & Collaboration",
+      "subfeatures": [
+        { "sub_feature_id": "industry-standard-formats", "sub_feature_name": "Support for a wide range of industry-standard file formats (STEP, IGES, STL, DWG, etc.)" }
+      ]
+    },
+    {
+      "feature_id": "version-control",
+      "feature_name": "Version Control",
+      "category": "Data Management & Collaboration",
+      "subfeatures": [
+        { "sub_feature_id": "design-versioning", "sub_feature_name": "Automatic and manual versioning of designs to track changes and milestones" }
+      ]
+    },
+    {
+      "feature_id": "settings",
+      "feature_name": "Settings",
+      "category": "Data Management & Collaboration",
+      "subfeatures": [
+        { "sub_feature_id": "settings", "sub_feature_name": "Settings" },
+        { "sub_feature_id": "preferences", "sub_feature_name": "Preferences" },
+        { "sub_feature_id": "viewport-appearance", "sub_feature_name": "Viewport Appearance" },
+        { "sub_feature_id": "utility", "sub_feature_name": "Utility" }
+      ]
+    },
+    {
+      "feature_id": "2d-drawings",
+      "feature_name": "2D Drawings",
+      "category": "Documentation & Visualization",
+      "subfeatures": [
+        { "sub_feature_id": "associative-drawings", "sub_feature_name": "Creation of associative 2D manufacturing drawings from 3D models" }
+      ]
+    },
+    {
+      "feature_id": "rendering",
+      "feature_name": "Rendering",
+      "category": "Documentation & Visualization",
+      "subfeatures": [
+        { "sub_feature_id": "photorealistic-rendering", "sub_feature_name": "Photorealistic rendering of designs with customizable materials" },
+        { "sub_feature_id": "lighting", "sub_feature_name": "lighting" },
+        { "sub_feature_id": "environments", "sub_feature_name": "environments" }
+      ]
+    },
+    {
+      "feature_id": "animation",
+      "feature_name": "Animation",
+      "category": "Documentation & Visualization",
+      "subfeatures": [
+        { "sub_feature_id": "exploded-views", "sub_feature_name": "Creation of exploded views" },
+        { "sub_feature_id": "assembly-sequences", "sub_feature_name": "assembly sequences" },
+        { "sub_feature_id": "motion-studies", "sub_feature_name": "motion studies" }
+      ]
+    }
+  ],
+  "evaluation_cycles": ["ace-control-20250721"]
+}

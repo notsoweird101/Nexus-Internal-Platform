@@ -1,0 +1,36 @@
+/app
+  /analytics
+    layout.tsx
+    page.tsx
+
+    /[evalType]
+      /[...segments]
+        page.tsx
+
+    /_components
+      Sidebar.tsx
+      PageHeader.tsx
+      SearchDropdown.tsx
+
+    /_pages
+      ToolEval.tsx
+      ToolFeatureEval.tsx
+      OpBasedEval.tsx
+      HardEval.tsx
+
+    /_charts
+      EvalCurve.tsx
+      FeatureProgressChart.tsx
+
+    /_tables
+      ProductionTable.tsx
+      EvalDataTable.tsx
+
+    /_data
+      index.ts                    ← ✅ single file for all tool + op + misc data
+
+    /_hooks
+      useEvalCycle.ts
+
+    /_utils
+      dataUtils.ts
