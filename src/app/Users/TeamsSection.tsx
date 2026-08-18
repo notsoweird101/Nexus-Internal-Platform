@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback, useMemo, DragEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Pencil, ArrowUpDown, Archive, Trash2, GripVertical } from 'lucide-react';
 import { useTeamsStore } from '@/app/Teams/_stores/teams-store';
@@ -12,6 +13,7 @@ import { Team } from '../Teams/_types/team.types';
 import { IconRenderer } from '../forumshift1/_components/IconRenderer';
 import { AvailableIconName } from '../forumshift1/_types/forums';
 import Portal from '../forumshift1/_components/Portal';
+import { GlobalUserAvatar } from '../components/GlobalUserAvatar';
 
 const PAGE_SIZE = 7;
 
@@ -23,24 +25,9 @@ const TEAM_COLORS = [
   'bg-indigo-600', 'bg-cyan-600',
 ];
 
-const AVATAR_COLORS = [
-  'bg-blue-600', 'bg-purple-600', 'bg-green-600', 'bg-orange-500',
-  'bg-pink-600', 'bg-teal-600', 'bg-red-600', 'bg-yellow-600',
-];
-
-
 const ADMIN_TYPES = ['ADMIN', 'General Agents'];
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
-
-function getInitials(name: string) {
-  if (!name || name === '-') return '?';
-  return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
-}
-
-function getAvatarColor(name: string) {
-  return AVATAR_COLORS[(name.charCodeAt(0) || 0) % AVATAR_COLORS.length];
-}
 
 function isAdminType(type: string) {
   return ADMIN_TYPES.some((t) => t.toLowerCase() === type?.toLowerCase());
@@ -54,26 +41,6 @@ interface Member {
   type: string;
   email: string;
   profileImage?: string;
-}
-
-// ── Avatar ────────────────────────────────────────────────────────────────────
-
-function Avatar({ member, sm }: { member: Member; sm?: boolean }) {
-  const sz = sm ? 'w-7 h-7 text-[10px]' : 'w-8 h-8 text-xs';
-  if (member.profileImage) {
-    return (
-      <img
-        src={member.profileImage}
-        alt={member.name}
-        className={`${sz} rounded-full object-cover flex-shrink-0`}
-      />
-    );
-  }
-  return (
-    <div className={`${sz} rounded-full ${getAvatarColor(member.name)} flex items-center justify-center flex-shrink-0 font-semibold text-white`}>
-      {getInitials(member.name)}
-    </div>
-  );
 }
 
 // ── Skeleton ──────────────────────────────────────────────────────────────────
@@ -151,12 +118,13 @@ interface TeamColumnProps {
   onTeamDragStart?: (e: DragEvent<HTMLDivElement>, teamId: string) => void;
   onTeamDragEnd?: () => void;
   onMemberDragStart?: (e: DragEvent<HTMLDivElement>, memberId: string, sourceTeamId: string) => void;
+  onTeamClick?: (teamId: string) => void;
 }
 
 const TeamColumn = React.memo(function TeamColumn({
   team, members, colorIdx, totalUsers, isDragOver, motionIndex,
   onDragOver, onDragLeave, onDrop, onEdit, onRemove, onArchive, onDelete,
-  onTeamDragStart, onTeamDragEnd, onMemberDragStart,
+  onTeamDragStart, onTeamDragEnd, onMemberDragStart, onTeamClick,
 }: TeamColumnProps) {
   const fallbackColor = TEAM_COLORS[colorIdx % TEAM_COLORS.length];
   const hasCustomColor = !!team.metadata?.color;
@@ -226,9 +194,11 @@ const TeamColumn = React.memo(function TeamColumn({
               <GripVertical size={13} />
             </div>
           )}
-          <div
-            className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${hasCustomColor ? '' : fallbackColor}`}
+          <button
+            onClick={() => onTeamClick?.(team.id)}
+            className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${hasCustomColor ? '' : fallbackColor} ${onTeamClick ? 'cursor-pointer hover:opacity-80 transition-opacity' : 'cursor-default'}`}
             style={hasCustomColor ? { backgroundColor: team.metadata!.color } : undefined}
+            title={onTeamClick ? `Open ${team.teamName}` : undefined}
           >
             {hasCustomIcon ? (
               <IconRenderer config={{ iconName: team.metadata!.iconName as AvailableIconName, size: 14, color: 'white' }} />
@@ -239,7 +209,7 @@ const TeamColumn = React.memo(function TeamColumn({
                 />
               </svg>
             )}
-          </div>
+          </button>
           <h3 className="font-semibold text-zinc-100 text-sm truncate flex-1">{team.teamName}</h3>
           {onEdit && (
             <button
@@ -344,7 +314,7 @@ const TeamColumn = React.memo(function TeamColumn({
                   className="relative flex items-center gap-2 px-2 py-2 rounded-lg bg-zinc-800/30 hover:bg-zinc-800/60 group/row transition-all"
                 >
                   <span className="absolute left-0 inset-y-1.5 w-0.5 rounded-r bg-zinc-500/0 group-hover/row:bg-zinc-500/60 transition-colors" />
-                  <Avatar member={m} sm />
+                  <GlobalUserAvatar userId={m.id} size="sm" />
                   <div className="flex-1 min-w-0">
                     <p className="text-zinc-200 text-xs font-medium truncate leading-tight">{m.name}</p>
                     <p className="text-zinc-500 text-[10px] truncate leading-tight">{m.type}</p>
@@ -471,7 +441,7 @@ function MembersSidebar({
                   <circle cx="9" cy="19" r="1.5" /><circle cx="15" cy="19" r="1.5" />
                 </svg>
 
-                <Avatar member={m} sm />
+                <GlobalUserAvatar userId={m.id} size="sm" />
 
                 <div className="flex-1 min-w-0">
                   <p className="text-zinc-200 text-xs font-medium truncate leading-tight">{m.name}</p>
@@ -506,6 +476,7 @@ interface TeamsSectionProps {
 }
 
 export default function TeamsSection({ readOnly = false, containerHeight }: TeamsSectionProps) {
+  const router = useRouter();
   const { session } = useServerSession();
   const currentUserId = session?.userId ?? null;
 
@@ -838,6 +809,7 @@ export default function TeamsSection({ readOnly = false, containerHeight }: Team
                         onTeamDragStart={readOnly ? undefined : handleTeamDragStart}
                         onTeamDragEnd={readOnly ? undefined : handleTeamDragEnd}
                         onMemberDragStart={readOnly ? undefined : handleMemberDragStart}
+                        onTeamClick={(id) => router.push(`/Teams?Teams_id=${id}`)}
                       />
                     </div>
                   </React.Fragment>

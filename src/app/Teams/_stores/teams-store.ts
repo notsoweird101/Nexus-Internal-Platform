@@ -57,6 +57,7 @@ interface TeamsStore extends TeamsStoreState {
   // Member management
   addTeamMember: (teamId: string, memberId: string) => Promise<void>;
   removeTeamMember: (teamId: string, memberId: string) => Promise<void>;
+  syncTeamBoard: (teamId: string) => Promise<void>;
   updateTeamPositions: (updates: { id: string; position: number }[]) => Promise<void>;
 
   // Team details with user profiles
@@ -396,6 +397,8 @@ export const useTeamsStore = create<TeamsStore>()(
               throw error;
             }
           },
+
+          syncTeamBoard: (teamId: string) => TeamService.syncBoardMembers(teamId),
 
           updateTeamPositions: async (updates: { id: string; position: number }[]) => {
             // Optimistic update

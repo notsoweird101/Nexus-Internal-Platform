@@ -42,9 +42,9 @@ const PRIORITY_CFG: Record<TeamTask['priority'], { label: string; cls: string; d
   low:    { label: 'Low',    cls: 'text-green-400 bg-green-500/10 border-green-500/30',  dot: 'bg-green-400' },
 };
 
-// ── CustomDatePicker (zinc-themed) ────────────────────────────────────────────
+// ── CustomDatePicker (zinc-themed, shared with analytics) ────────────────────
 
-function CustomDatePicker({ value, onChange, onClose }: { value: string; onChange: (v: string) => void; onClose: () => void }) {
+export function CustomDatePicker({ value, onChange, onClose, align = 'left' }: { value: string; onChange: (v: string) => void; onClose: () => void; align?: 'left' | 'right' }) {
   const [month, setMonth] = useState(value ? new Date(value) : new Date());
   const [sel, setSel] = useState<Date | null>(value ? new Date(value) : null);
   const days = eachDayOfInterval({ start: startOfMonth(month), end: endOfMonth(month) });
@@ -52,7 +52,7 @@ function CustomDatePicker({ value, onChange, onClose }: { value: string; onChang
   const pick = (d: Date) => { setSel(d); onChange(format(d, 'yyyy-MM-dd')); onClose(); };
 
   return (
-    <div className="absolute top-full left-0 mt-1 bg-zinc-900 border border-zinc-700 rounded-xl shadow-2xl z-50 p-4 w-72">
+    <div className={`absolute top-full ${align === 'right' ? 'right-0' : 'left-0'} mt-1 bg-zinc-900 border border-zinc-700 rounded-xl shadow-2xl z-50 p-4 w-72`}>
       <div className="flex items-center justify-between mb-3">
         <button onClick={() => setMonth(subMonths(month, 1))} className="p-1 hover:bg-zinc-800 rounded-lg transition-colors">
           <ChevronLeft className="w-4 h-4 text-zinc-400" />

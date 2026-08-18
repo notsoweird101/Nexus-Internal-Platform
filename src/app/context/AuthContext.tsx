@@ -278,16 +278,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         display: 'popup',
         access_type: 'online'
       });
-      
+
       enhancedProvider.addScope('profile');
       enhancedProvider.addScope('email');
 
       console.log('🔄 LOGIN: Triggering Firebase popup...');
-      
+
       // ✅ Use enhanced provider for popup
       const result = await signInWithPopup(auth, enhancedProvider);
       const user = result.user;
-      
+
       if (!user?.email) {
         throw new Error('No email found in Google account');
       }
@@ -387,7 +387,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       // Force page reload to refresh session context
       window.location.href = "/home";
-      
+
       return result;
     } catch (error: any) {
       console.error('❌ LOGIN: Google login error:', error);
@@ -399,7 +399,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       // ✅ Enhanced error handling for popup-specific issues
       let enhancedError = error;
-      
+
       if (error.code === 'auth/popup-blocked') {
         enhancedError = new Error('Popup was blocked by your browser. Please allow popups for this site and try again.');
         console.error('❌ LOGIN: Popup blocked - user needs to enable popups');
@@ -416,7 +416,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         enhancedError = new Error('Google sign-in is not supported in this browser. Please try a different browser.');
         console.error('❌ LOGIN: Environment not supported');
       }
-      
+
       await signOut(auth);
       throw enhancedError;
     }

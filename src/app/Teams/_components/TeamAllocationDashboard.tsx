@@ -445,19 +445,20 @@ export default function TeamAllocationDashboard({ activeTaskId, onTaskSelect, on
                       onMouseEnter={e => setHoverInfo({ teamId: team.id, top: (e.currentTarget as HTMLElement).getBoundingClientRect().top })}
                       onMouseLeave={() => setHoverInfo(null)}
                     >
-                      <button
-                        onClick={() => onTeamSelect(team.id)}
+                      <div
                         className="w-full text-left bg-zinc-800/40 hover:bg-zinc-800/60 border border-zinc-700/40 hover:border-zinc-600/50 rounded-lg p-3 transition-all duration-200"
                       >
                         {/* Name row */}
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex items-center gap-2 flex-1 min-w-0 pr-1">
-                            <div
-                              className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 ${color}`}
+                            <button
+                              onClick={() => onTeamSelect(team.id)}
+                              className={`w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 hover:ring-2 hover:ring-white/20 transition-all ${color}`}
                               style={team.metadata?.color ? { backgroundColor: team.metadata.color } : undefined}
+                              title={`Open ${team.teamName}`}
                             >
                               {teamIcon(team)}
-                            </div>
+                            </button>
                             <div className="flex-1 min-w-0">
                               <h4 className="font-medium text-zinc-100 text-sm truncate">{team.teamName}</h4>
                               {task
@@ -494,7 +495,7 @@ export default function TeamAllocationDashboard({ activeTaskId, onTaskSelect, on
                             {incompleteTasks > 0 && <span className="text-amber-600">{incompleteTasks} left</span>}
                           </div>
                         </div>
-                      </button>
+                      </div>
                     </motion.div>
                   );
                 })}
@@ -1070,9 +1071,7 @@ export default function TeamAllocationDashboard({ activeTaskId, onTaskSelect, on
                 <div className="text-[9px] font-semibold text-zinc-600 uppercase tracking-wider mb-1">Representative</div>
                 {rep ? (
                   <div className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-full bg-zinc-700 flex items-center justify-center text-[9px] text-zinc-300 font-medium flex-shrink-0">
-                      {rep.name.charAt(0).toUpperCase()}
-                    </span>
+                    <GlobalUserAvatar userId={team.teamRepresentative!} size="xs" showTooltip={false} />
                     <span className="text-xs text-zinc-300">{rep.name}</span>
                   </div>
                 ) : (

@@ -17,7 +17,7 @@ function TeamsContent() {
 
   if (teamsId) {
     return (
-      <div className="px-12 pt-6 pb-4 flex flex-col h-full floating-particles">
+      <div className="flex h-full floating-particles">
         <TeamDetailView
           teamId={teamsId}
           taskId={taskId}

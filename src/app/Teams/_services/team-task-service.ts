@@ -1,7 +1,7 @@
 import {
   collection, doc, addDoc, updateDoc, deleteDoc, getDoc, getDocs,
   query, where, orderBy, onSnapshot, serverTimestamp,
-  Timestamp, Unsubscribe, arrayUnion,
+  Timestamp, Unsubscribe, arrayUnion, writeBatch,
 } from 'firebase/firestore';
 import { db } from '../../utils/init-firebase';
 import {
@@ -141,6 +141,19 @@ export class TeamTaskService {
       } catch (err) {
         console.error('[TeamTaskService] board task deletion sync failed:', err);
       }
+    }
+  }
+
+  static async deleteByTeam(teamId: string): Promise<void> {
+    const snap = await getDocs(query(collection(db, COL), where('teamId', '==', teamId)));
+    if (snap.empty) return;
+    // Firestore batch limit is 500
+    const chunks: typeof snap.docs[] = [];
+    for (let i = 0; i < snap.docs.length; i += 500) chunks.push(snap.docs.slice(i, i + 500));
+    for (const chunk of chunks) {
+      const batch = writeBatch(db);
+      chunk.forEach(d => batch.delete(d.ref));
+      await batch.commit();
     }
   }
 

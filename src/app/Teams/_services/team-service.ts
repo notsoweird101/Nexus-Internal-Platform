@@ -1,4 +1,5 @@
 import enhancedBoardService from '../../boards/_services/boardService';
+import { TeamTaskService } from './team-task-service';
 import {
   collection,
   doc,
@@ -77,7 +78,7 @@ export class TeamService {
           name: teamData.teamName,
           description: teamData.teamDescription,
           members: [...new Set([...teamData.teamMembers, teamData.teamRepresentative].filter(Boolean))],
-          createdBy,
+          createdBy: teamData.teamRepresentative || createdBy,
         });
         await updateDoc(teamRef, { boardId, boards: [boardId] });
       } catch (boardError) {
@@ -241,6 +242,28 @@ export class TeamService {
     }
   }
 
+  // Sync board membership to match current team members + representative
+  static async syncBoardMembers(teamId: string): Promise<void> {
+    try {
+      const snap = await getDoc(doc(db, TEAMS_COLLECTION, teamId));
+      if (!snap.exists()) return;
+      const team = snap.data() as Team;
+      if (!team.boardId) return;
+      const merged = [...new Set([...team.teamMembers, team.teamRepresentative].filter(Boolean))];
+      const boardSnap = await getDoc(doc(db, 'boards', team.boardId));
+      if (!boardSnap.exists()) return;
+      const boardMembers: string[] = boardSnap.data()?.members ?? [];
+      const inSync =
+        merged.length === boardMembers.length &&
+        merged.every(id => boardMembers.includes(id));
+      if (!inSync) {
+        await updateDoc(doc(db, 'boards', team.boardId), { members: merged, updatedAt: serverTimestamp() });
+      }
+    } catch (err) {
+      console.error('Failed to sync board members:', err);
+    }
+  }
+
   // Update team
   static async updateTeam(teamId: string, updates: UpdateTeamData): Promise<void> {
     try {
@@ -262,13 +285,14 @@ export class TeamService {
 
       await updateDoc(teamRef, { ...updates, updatedAt: serverTimestamp() });
 
-      // Keep the team's default board in sync with team membership
+      // Keep the team's default board in sync with team membership and ownership
       if (boardId && mergedMembers) {
         try {
-          await updateDoc(doc(db, 'boards', boardId), {
-            members: mergedMembers,
-            updatedAt: serverTimestamp(),
-          });
+          const boardUpdates: Record<string, any> = { members: mergedMembers, updatedAt: serverTimestamp() };
+          if (updates.teamRepresentative !== undefined) {
+            boardUpdates.createdBy = updates.teamRepresentative;
+          }
+          await updateDoc(doc(db, 'boards', boardId), boardUpdates);
         } catch (err) {
           console.error('Failed to sync board members after team update:', err);
         }
@@ -298,6 +322,13 @@ export class TeamService {
       } catch (err) {
         console.error('Failed to delete team board:', err);
       }
+    }
+
+    // Delete all team tasks (non-fatal)
+    try {
+      await TeamTaskService.deleteByTeam(teamId);
+    } catch (err) {
+      console.error('Failed to delete team tasks:', err);
     }
 
     // Delete teamStats docs (non-fatal)
@@ -332,6 +363,10 @@ export class TeamService {
           teamMembers: updatedMembers,
           updatedAt: serverTimestamp()
         });
+        if (team.boardId) {
+          const merged = [...new Set([...updatedMembers, team.teamRepresentative].filter(Boolean))];
+          await updateDoc(doc(db, 'boards', team.boardId), { members: merged, updatedAt: serverTimestamp() });
+        }
       }
     } catch (error) {
       console.error('Error adding team member:', error);
@@ -356,6 +391,10 @@ export class TeamService {
         teamMembers: updatedMembers,
         updatedAt: serverTimestamp()
       });
+      if (team.boardId) {
+        const merged = [...new Set([...updatedMembers, team.teamRepresentative].filter(Boolean))];
+        await updateDoc(doc(db, 'boards', team.boardId), { members: merged, updatedAt: serverTimestamp() });
+      }
     } catch (error) {
       console.error('Error removing team member:', error);
       throw new Error('Failed to remove team member');
