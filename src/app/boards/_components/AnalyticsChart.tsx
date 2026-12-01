@@ -107,8 +107,10 @@ export function AnalyticsChart({
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          pathLength={1}
+          strokeDasharray="1 1"
+          initial={{ strokeDashoffset: 1 }}
+          animate={{ strokeDashoffset: 0 }}
           transition={{ duration: 1.5, ease: "easeInOut" }}
         />
         
@@ -120,8 +122,10 @@ export function AnalyticsChart({
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
+          pathLength={1}
+          strokeDasharray="1 1"
+          initial={{ strokeDashoffset: 1 }}
+          animate={{ strokeDashoffset: 0 }}
           transition={{ duration: 1.5, delay: 0.3, ease: "easeInOut" }}
         />
         

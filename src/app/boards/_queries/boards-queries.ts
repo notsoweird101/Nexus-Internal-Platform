@@ -519,6 +519,9 @@ export function usePrefetchBoards() {
 
 export function useBoardsQueryMetrics() {
   const queryClient = useQueryClient();
+  const clearCache = useClearBoardsCache();
+  const prefetch = usePrefetchBoards();
+  const forceRefresh = useForceRefreshBoards();
 
   return {
     getCacheStats: () => {
@@ -537,17 +540,14 @@ export function useBoardsQueryMetrics() {
     },
 
     clearBoardsCache: (userId: string) => {
-      const clearCache = useClearBoardsCache();
       return clearCache(userId);
     },
 
     prefetchUserBoards: async (userId: string) => {
-      const prefetch = usePrefetchBoards();
       await prefetch(userId);
     },
 
     forceRefresh: async (userId: string) => {
-      const forceRefresh = useForceRefreshBoards();
       await forceRefresh(userId);
     },
   };

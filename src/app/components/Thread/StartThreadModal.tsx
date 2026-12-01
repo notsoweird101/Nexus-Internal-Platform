@@ -15,7 +15,10 @@ import { useAppDispatch } from "../../../dump/states/hooks";
 import Button from "../../../dump/Button/Button";
 
 export default function StartThreadModal({ isOpen }: { isOpen: boolean }) {
-  if (!isOpen) return null;
+  return isOpen ? <ThreadModalContent /> : null;
+}
+
+function ThreadModalContent() {
   const { authUser, language } = useReduxSelector();
   const [images, setImages] = useState<any[]>([]);
   const dispatch = useAppDispatch();

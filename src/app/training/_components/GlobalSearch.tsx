@@ -213,14 +213,14 @@ export default function GlobalSearch({
     // Search headings across all modules
     Object.keys(headingsMap).forEach(moduleId => {
       const headings = headingsMap[moduleId];
-      const module = trainingModules.find(m => m.id === moduleId);
+      const trainingModule = trainingModules.find(m => m.id === moduleId);
       
       headings.forEach(heading => {
         if (heading.title.toLowerCase().includes(searchTerm) || heading.id.toLowerCase().includes(searchTerm)) {
           results.push({
             type: 'heading',
             moduleId,
-            moduleName: module?.name || 'Homepage',
+            moduleName: trainingModule?.name || 'Homepage',
             headingId: heading.id,
             headingTitle: heading.title,
             url: `/training?section=${moduleId}#${heading.id}`,

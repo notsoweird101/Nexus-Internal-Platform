@@ -1,0 +1,77 @@
+name: Verify isolated Nexus
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: --max-old-space-size=3072
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: ${{ runner.os }}-nexus-firebase-${{ hashFiles('package-lock.json') }}
+      - name: Install locked dependencies without lifecycle scripts
+        run: |
+          npm ci --ignore-scripts
+          npm --prefix functions ci --ignore-scripts
+      - name: Create isolated demo configuration
+        run: npm run setup:local
+      - name: Type check and lint error gate
+        run: |
+          npm run typecheck
+          npm run lint -- --quiet
+      - name: Offline regressions
+        run: |
+          npm test
+          npm run test:scheduling
+      - name: Production build
+        run: npm run build
+      - name: Install test browser
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Real emulator and browser acceptance
+        shell: bash
+        run: |
+          mkdir -p .nexus
+          node scripts/local.mjs --production > .nexus/ci-runtime.log 2>&1 &
+          server=$!
+          trap 'kill -TERM "$server" 2>/dev/null || true; wait "$server" || true' EXIT
+          node scripts/wait-local.mjs
+          npm run test:emulator
+          npm run test:e2e
+      - name: Save failure evidence (fictional data only)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-local-verification
+          path: |
+            test-results/
+            playwright-report/
+            .nexus/ci-runtime.log
+          retention-days: 7

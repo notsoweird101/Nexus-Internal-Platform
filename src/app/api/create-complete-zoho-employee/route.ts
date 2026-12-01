@@ -1,169 +1,39 @@
-// app/api/create-complete-zoho-employee/route.ts
+import type { NextRequest } from 'next/server';
+import { requireApiUser } from '@/app/lib/api-guard';
+import ZohoAuth from '@/app/lib/zoho-auth';
+import {
+  ApiError, apiErrorResponse, apiJson, inputEmail, inputString, isRecord, readJsonBody,
+} from '@/app/lib/integration-runtime';
 
-export async function POST(request: Request) {
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+export async function POST(request: NextRequest) {
   try {
-    const { employeeData, accessToken, apiDomain } = await request.json();
-
-    console.log('=== ZOHO EMPLOYEE CREATION ===');
-    console.log('API Domain:', apiDomain);
-
-    if (!employeeData.email || !accessToken) {
-      return Response.json({
-        success: false,
-        message: 'Employee email and access token are required'
-      }, { status: 400 });
+    await requireApiUser(request, { admin: true, mutating: true });
+    const body = await readJsonBody(request);
+    if (Object.keys(body).some(key => key !== 'employeeData') || !isRecord(body.employeeData)) {
+      throw new ApiError(400, 'INVALID_INPUT',
+        'Send employeeData only. Provider tokens and domains are configured on the server.');
     }
-
-    // Test different field formats and endpoints
-    const testCombinations = [
-      {
-        name: 'Standard Format - Employee Form',
-        url: `${apiDomain}/people/api/forms/employee/insertRecord`,
-        method: 'POST',
-        headers: {
-          'Authorization': `Zoho-oauthtoken ${accessToken}`,
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-          'inputData': JSON.stringify({
-            "First Name": employeeData.firstName,
-            "Last Name": employeeData.lastName,
-            "Email ID": employeeData.email,
-            "Employee Status": "Active"
-          })
-        })
-      },
-      {
-        name: 'Standard Format - JSON',
-        url: `${apiDomain}/people/api/forms/employee/insertRecord`,
-        method: 'POST',
-        headers: {
-          'Authorization': `Zoho-oauthtoken ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          "First Name": employeeData.firstName,
-          "Last Name": employeeData.lastName,
-          "Email ID": employeeData.email,
-          "Employee Status": "Active"
-        })
-      },
-      {
-        name: 'CamelCase Format',
-        url: `${apiDomain}/people/api/forms/employee/insertRecord`,
-        method: 'POST',
-        headers: {
-          'Authorization': `Zoho-oauthtoken ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          "firstName": employeeData.firstName,
-          "lastName": employeeData.lastName,
-          "emailId": employeeData.email,
-          "employeeStatus": "Active"
-        })
-      },
-      {
-        name: 'Records API',
-        url: `${apiDomain}/people/api/records/employee`,
-        method: 'POST',
-        headers: {
-          'Authorization': `Zoho-oauthtoken ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          data: [{
-            "First Name": employeeData.firstName,
-            "Last Name": employeeData.lastName,
-            "Email ID": employeeData.email,
-            "Employee Status": "Active"
-          }]
-        })
-      }
-    ];
-
-    const allResults = [];
-
-    // Test each combination
-    for (const test of testCombinations) {
-      console.log(`\nTesting: ${test.name}`);
-      
-      try {
-        const response = await fetch(test.url, {
-          method: test.method,
-          headers: test.headers,
-          body: test.body
-        });
-
-        const responseText = await response.text();
-        let responseData;
-        
-        try {
-          responseData = JSON.parse(responseText);
-        } catch {
-          responseData = { rawResponse: responseText };
-        }
-
-        const isSuccess = response.ok || 
-                         responseData.status === 'success' || 
-                         responseData.result;
-
-        const result = {
-          test: test.name,
-          status: response.status,
-          success: isSuccess,
-          response: responseData
-        };
-
-        allResults.push(result);
-
-        if (isSuccess) {
-          const employeeId = responseData.result?.id || 
-                           responseData.result?.pkId ||
-                           employeeData.employeeId ||
-                           'created';
-
-          console.log('✅ SUCCESS with:', test.name);
-          
-          return Response.json({
-            success: true,
-            message: 'Employee created successfully!',
-            employeeId,
-            method: test.name,
-            details: responseData,
-            totalAttempts: allResults.length
-          });
-        }
-
-      } catch (error: any) {
-        allResults.push({
-          test: test.name,
-          status: 'ERROR',
-          success: false,
-          error: error.message
-        });
-      }
+    const employee = body.employeeData;
+    if (Object.keys(employee).some(key => !['email', 'firstName', 'lastName', 'employeeId'].includes(key))) {
+      throw new ApiError(400, 'INVALID_INPUT', 'employeeData accepts email, firstName, lastName and employeeId only.');
     }
-
-    // All attempts failed
-    return Response.json({
-      success: false,
-      message: 'All employee creation methods failed',
-      suggestions: [
-        'Check if Zoho People is enabled in your organization',
-        'Verify OAuth scopes include ZohoPeople.employee.ALL',
-        'Check if employee with this email already exists'
-      ],
-      totalAttempts: allResults.length,
-      sampleErrors: allResults.slice(0, 3)
-    }, { status: 400 });
-
-  } catch (error: any) {
-    console.error('Error in employee creation:', error);
-    return Response.json({
-      success: false,
-      message: 'Server error during employee creation',
-      error: error.message
-    }, { status: 500 });
+    const result = await new ZohoAuth().createEmployee({
+      emailId: inputEmail(employee.email),
+      firstName: inputString(employee.firstName, 'firstName', 100),
+      ...(employee.lastName !== undefined ? { lastName: inputString(employee.lastName, 'lastName', 100) } : {}),
+      ...(employee.employeeId !== undefined ? { employeeId: inputString(employee.employeeId, 'employeeId', 100) } : {}),
+    });
+    return apiJson({
+      success: true,
+      message: 'Employee created successfully!',
+      employeeId: result.employeeId,
+      method: 'Zoho People employee form',
+      totalAttempts: 1,
+    });
+  } catch (error) {
+    return apiErrorResponse(error);
   }
 }

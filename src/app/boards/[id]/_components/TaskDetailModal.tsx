@@ -508,7 +508,7 @@ function TaskDetailModalContent({ task, onClose, boardId }: { task: BoardTask | 
   const showSaveButton = hasChanges && editingUserId === userId;
 
   return (
-    <div className="fixed inset-0 bg-black/30 flex items-center justify-center p-2 sm:p-4 z-[999999]" onClick={handleBackdropClick}>
+    <div role="dialog" aria-modal="true" aria-label="Task details" className="fixed inset-0 bg-black/30 flex items-center justify-center p-2 sm:p-4 z-[999999]" onClick={handleBackdropClick}>
       <div className="bg-zinc-900/30 backdrop-blur-lg border border-zinc-700/50 rounded-xl w-full max-w-5xl max-h-[60vh] overflow-hidden flex flex-col lg:flex-row shadow-2xl" onClick={(e) => e.stopPropagation()}>
         
         <div className="flex-1 flex flex-col min-h-0 max-h-[75vh]">
@@ -538,16 +538,16 @@ function TaskDetailModalContent({ task, onClose, boardId }: { task: BoardTask | 
                   <button onClick={handleCancel} className="px-3 py-1.5 bg-zinc-600 hover:bg-zinc-700 text-white rounded-lg transition-colors text-sm">Cancel</button>
                 )}
                 {permissions.canEditTasks && !isEditing && (
-                  <button onClick={() => setIsEditing(true)} className="p-1.5 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded-lg transition-colors">
+                  <button aria-label="Edit task" onClick={() => setIsEditing(true)} className="p-1.5 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded-lg transition-colors">
                     <Edit3 className="w-4 h-4" />
                   </button>
                 )}
                 {permissions.canDeleteTasks && (
-                  <button onClick={handleDelete} disabled={isDeleting} className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-50">
+                  <button aria-label="Delete task" onClick={handleDelete} disabled={isDeleting} className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-50">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 )}
-                <button onClick={handleClose} className="p-1.5 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded-lg transition-colors">
+                <button aria-label="Close task" onClick={handleClose} className="p-1.5 text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 rounded-lg transition-colors">
                   <X className="w-4 h-4" />
                 </button>
               </div>
