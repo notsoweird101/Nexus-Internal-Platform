@@ -1,7 +1,5 @@
 "use client";
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const html2pdf = require("html2pdf.js");
 
 import {
     Chart as ChartJS,
@@ -189,7 +187,8 @@ export default function GenerateReportButton({
             wrapper.appendChild(tierBlock);
         }
 
-        html2pdf()
+        const { default: html2pdf } = await import('html2pdf.js');
+        await html2pdf()
             .set({
                 margin: 0.4,
                 filename: `Report-${selectedParam}.pdf`,

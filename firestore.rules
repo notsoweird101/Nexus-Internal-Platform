@@ -2,128 +2,402 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // ── Helpers ────────────────────────────────────────────────────────────
-    function isAuthenticated() {
-      return request.auth != null;
+    // These claims are issued ONLY by the trusted session server after looking
+    // up a verified email in RTDB invitedUsers. Never trust a document's role.
+    // nexusUserId is the legacy invitedUserKey, NOT Firebase Authentication uid.
+    // RTDB revocation cannot be consulted here: see docs/DATABASE-SECURITY.md.
+    function invited() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.nexusEnabled == true
+        && request.auth.token.nexusUserId is string
+        && request.auth.token.nexusUserId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.auth.token.nexusAccess in ['Forum', 'Trainee']
+        && request.auth.token.nexusRole in [
+          'ADMIN', 'Domain Expert TL', 'In-House Team TL', 'Agent Trainer TL',
+          'Domain Expert', 'In-House Team', 'Agent Trainer'
+        ];
     }
 
-    function isOwner(field) {
-      return request.auth.uid == resource.data[field];
+    function userId() {
+      return request.auth.token.nexusUserId;
     }
 
-    function isCreating() {
-      return !exists(request.path);
+    function admin() {
+      return invited() && request.auth.token.nexusAccess == 'Forum'
+        && request.auth.token.nexusRole == 'ADMIN';
     }
 
-    // ── Boards ─────────────────────────────────────────────────────────────
-    // NOTE: The app uses a custom invitedUserKey (e.g. "aditya-verma-admin")
-    // as userId — NOT the Firebase Auth UID. Membership filtering is enforced
-    // at the application layer via query where-clauses. Authentication is the
-    // security gate here (only invited users can authenticate).
+    function moderator() {
+      return invited() && request.auth.token.nexusAccess == 'Forum'
+        && request.auth.token.nexusRole in [
+          'ADMIN', 'Domain Expert TL', 'In-House Team TL', 'Agent Trainer TL'
+        ];
+    }
+
+    function unchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function changesOnly(fields) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+    }
+
+    function validId(value) {
+      return value is string && value.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+
+    function validText(value, maximum) {
+      return value is string && value.size() > 0 && value.size() <= maximum;
+    }
+
+    // ADMIN can provision boards/tasks on behalf of a representative (the real
+    // team creation flow does this). Nobody can rewrite the creator afterwards.
+    function validCreator(data) {
+      return validId(data.createdBy) && (data.createdBy == userId() || admin());
+    }
+
+    function boardParticipant(data) {
+      return data.createdBy == userId() || userId() in data.members;
+    }
+
+    function boardAccess(boardId) {
+      return invited() && (admin()
+        || boardParticipant(get(/databases/$(database)/documents/boards/$(boardId)).data));
+    }
+
+    function boardManager(boardId) {
+      return admin() || (invited()
+        && get(/databases/$(database)/documents/boards/$(boardId)).data.createdBy == userId());
+    }
+
+    function validBoard(data) {
+      return validText(data.name, 240) && data.members is list
+        && data.members.size() <= 500 && validId(data.createdBy)
+        && data.get('settings', {}) is map;
+    }
+
+    function validList(data, boardId) {
+      return data.boardId == boardId && validText(data.name, 240)
+        && data.position is number;
+    }
+
+    function validBoardTask(data, boardId) {
+      return data.boardId == boardId && validText(data.title, 1000)
+        && validId(data.listId) && validId(data.createdBy)
+        && data.get('assignedTo', []) is list
+        && data.get('assignedTo', []).size() <= 500
+        && data.status in ['todo', 'in-progress', 'review', 'done']
+        && getAfter(/databases/$(database)/documents/boards/$(boardId)/lists/$(data.listId)).data.boardId == boardId;
+    }
+
+    function taskChanges() {
+      return changesOnly([
+        'title', 'description', 'assignedTo', 'priority', 'status', 'position',
+        'listId', 'tags', 'links', 'linkPreviews', 'attachments', 'dueDate',
+        'completions', 'isFullyCompleted', 'statusHistory', 'assignmentHistory',
+        'totalTimeSpentDays', 'estimatedDays', 'actualDays', 'startedAt',
+        'firstCompletedAt', 'fullyCompletedAt', 'cycleTimeDays', 'leadTimeDays',
+        'waitTimeDays', 'updatedAt', 'archived', 'archivedAt', 'archivedBy'
+      ]);
+    }
+
+    function validCommentAuthor(data) {
+      return data.authorId == userId()
+        && data.get('authorType', request.auth.token.nexusRole) == request.auth.token.nexusRole
+        && validText(data.content, 100000);
+    }
+
+    function commentChanges() {
+      return changesOnly(['content', 'mentions', 'attachments', 'isEdited', 'editedAt', 'updatedAt']);
+    }
+
     match /boards/{boardId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if isAuthenticated();
+      // Both existing members array-contains and createdBy == userId queries
+      // are supported. An unfiltered ordinary-user query is deliberately denied.
+      allow read: if invited() && (admin() || boardParticipant(resource.data));
+      allow create: if invited() && validBoard(request.resource.data)
+        && validCreator(request.resource.data)
+        && (admin() || userId() in request.resource.data.members)
+        && (admin() || !request.resource.data.keys().hasAny(['evalConfigs']));
+      allow update: if boardManager(boardId) && validBoard(request.resource.data)
+        && changesOnly([
+          'name', 'description', 'members', 'settings', 'evalConfigs', 'archivedAt',
+          'updatedAt', 'totalTasks', 'completedTasks', 'activeMembers',
+          'averageCompletionTime', 'productivityScore'
+        ])
+        && (admin() || unchanged(['evalConfigs']));
+      allow delete: if boardManager(boardId);
 
       match /lists/{listId} {
-        allow read, write: if isAuthenticated();
+        allow read: if boardAccess(boardId);
+        allow create: if boardAccess(boardId) && validList(request.resource.data, boardId);
+        allow update: if boardAccess(boardId) && validList(request.resource.data, boardId)
+          && changesOnly([
+            'name', 'description', 'position', 'color', 'archived', 'archivedAt',
+            'archivedBy', 'isNewlyCreated', 'createdVia', 'taskCount',
+            'completedTaskCount', 'averageTaskTimeDays', 'updatedAt'
+          ]);
+        allow delete: if boardAccess(boardId);
       }
 
       match /tasks/{taskId} {
-        allow read, write: if isAuthenticated();
+        allow read: if boardAccess(boardId);
+        allow create: if boardAccess(boardId) && validCreator(request.resource.data)
+          && validBoardTask(request.resource.data, boardId);
+        // Collaborative content/workflow edits are allowed inside the board.
+        // This is not a proof of per-assignee completion or analytics integrity.
+        allow update: if boardAccess(boardId) && taskChanges()
+          && validBoardTask(request.resource.data, boardId);
+        allow delete: if boardAccess(boardId)
+          && (boardManager(boardId) || resource.data.createdBy == userId());
 
         match /comments/{commentId} {
-          allow read, create: if isAuthenticated();
-          allow update, delete: if isAuthenticated() &&
-            request.auth.token.email != null;
+          allow read: if boardAccess(boardId);
+          allow create: if boardAccess(boardId)
+            && exists(/databases/$(database)/documents/boards/$(boardId)/tasks/$(taskId))
+            && request.resource.data.boardId == boardId
+            && request.resource.data.taskId == taskId
+            && validCommentAuthor(request.resource.data);
+          allow update: if boardAccess(boardId) && commentChanges()
+            && validText(request.resource.data.content, 100000)
+            && (admin() || resource.data.authorId == userId());
+          allow delete: if boardAccess(boardId)
+            && (admin() || resource.data.authorId == userId());
         }
       }
     }
 
-    // ── Teams ──────────────────────────────────────────────────────────────
-    // NOTE: Same as boards — the app uses invitedUserKey (e.g. "aditya-verma-admin")
-    // as the team representative / member ID, NOT the Firebase Auth UID. Auth UID
-    // checks will never match, so authentication is the security gate.
+    function teamParticipant(data) {
+      return data.createdBy == userId() || data.teamRepresentative == userId()
+        || userId() in data.teamMembers;
+    }
+
+    function teamAccess(teamId) {
+      let team = get(/databases/$(database)/documents/teams/$(teamId)).data;
+      return invited() && (admin() || (teamParticipant(team)
+        && (team.get('boardId', '') == '' || boardAccess(team.boardId))));
+    }
+
+    function teamTaskAccess(taskId) {
+      return invited() && (admin()
+        || teamAccess(get(/databases/$(database)/documents/team-tasks/$(taskId)).data.teamId));
+    }
+
+    function validTeamTask(data) {
+      let team = get(/databases/$(database)/documents/teams/$(data.teamId)).data;
+      return validText(data.title, 1000) && validId(data.createdBy)
+        && data.assignedTo is list
+        && data.status in ['todo', 'in_progress', 'review', 'done']
+        && data.get('boardId', '') == team.get('boardId', '');
+    }
+
     match /teams/{teamId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if isAuthenticated();
+      // Team directory queries are intentionally internal-wide; not a private
+      // team-metadata boundary. Linked board/task content has separate checks.
+      allow read: if invited();
+      allow create: if admin() && validCreator(request.resource.data)
+        && validId(request.resource.data.teamRepresentative)
+        && request.resource.data.teamMembers is list;
+      allow update: if admin()
+        && unchanged(['createdBy', 'createdAt', 'id'])
+        && (resource.data.get('boardId', '') == '' || unchanged(['boardId']))
+        && validId(request.resource.data.teamRepresentative)
+        && request.resource.data.teamMembers is list;
+      allow delete: if admin();
 
       match /evaluations/{evalId} {
-        allow read: if isAuthenticated();
-        allow write: if isAuthenticated();
+        allow read: if invited();
+        allow create: if admin() && request.resource.data.teamId == teamId;
+        allow update: if admin() && request.resource.data.teamId == teamId
+          && unchanged(['teamId', 'createdAt']);
+        allow delete: if admin();
       }
     }
 
     match /teamStats/{statId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      allow read: if invited();
+      allow create: if admin() && validId(request.resource.data.teamId)
+        && getAfter(/databases/$(database)/documents/teams/$(request.resource.data.teamId)).data.createdBy is string;
+      allow update: if admin() && unchanged(['teamId']);
+      allow delete: if admin();
     }
 
     match /team-tasks/{taskId} {
-      allow read, write: if isAuthenticated();
+      // Ordinary queries must constrain teamId. An all-team-tasks subscription
+      // is ADMIN-only; do not turn a board mirror into a private-board bypass.
+      allow read: if invited() && (admin() || teamAccess(resource.data.teamId));
+      allow create: if invited() && (admin() || teamAccess(request.resource.data.teamId))
+        && validCreator(request.resource.data) && validTeamTask(request.resource.data);
+      allow update: if invited() && (admin() || teamAccess(resource.data.teamId))
+        && taskChanges() && validTeamTask(request.resource.data);
+      allow delete: if invited() && (admin()
+        || (teamAccess(resource.data.teamId) && resource.data.createdBy == userId()));
 
       match /comments/{commentId} {
-        allow read, create: if isAuthenticated();
-        allow update, delete: if isAuthenticated();
+        allow read: if teamTaskAccess(taskId);
+        allow create: if teamTaskAccess(taskId) && validCommentAuthor(request.resource.data)
+          && request.resource.data.taskId == taskId
+          && request.resource.data.teamId == get(/databases/$(database)/documents/team-tasks/$(taskId)).data.teamId;
+        allow update: if teamTaskAccess(taskId) && commentChanges()
+          && validText(request.resource.data.content, 100000)
+          && (admin() || resource.data.authorId == userId());
+        allow delete: if teamTaskAccess(taskId)
+          && (admin() || resource.data.authorId == userId());
       }
     }
 
-    // Legacy top-level collection kept for backward compat
-    match /team-task-comments/{commentId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if isAuthenticated();
+    // These engagement helpers permit only the caller's map entry to change.
+    // Counters are display data, never permissions or authoritative telemetry.
+    function ownLike() {
+      let before = resource.data.get('likes', {});
+      let after = request.resource.data.get('likes', {});
+      return changesOnly(['likes', 'stats']) && after is map
+        && after.diff(before).affectedKeys().hasOnly([userId()])
+        && after.get(userId(), true) == true
+        && request.resource.data.stats.diff(resource.data.stats).affectedKeys().hasOnly(['likesCount'])
+        && request.resource.data.stats.likesCount == after.size();
     }
 
-    // ── Forum posts (postshift) ─────────────────────────────────────────────
-    match /postshift/{postId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update: if isAuthenticated() && (
-        isOwner('authorId') ||
-        isCreating()
-      );
-      allow delete: if isAuthenticated() && isOwner('authorId');
+    function ownView() {
+      let before = resource.data.get('views', {}).get('viewedBy', {});
+      let after = request.resource.data.views.viewedBy;
+      return changesOnly(['views', 'stats']) && after is map
+        && after.diff(before).affectedKeys().hasOnly([userId()])
+        && after.get(userId(), null) is timestamp
+        && request.resource.data.views.diff(resource.data.get('views', {})).affectedKeys().hasOnly(['viewedBy', 'count'])
+        && request.resource.data.views.count == after.size()
+        && request.resource.data.stats.diff(resource.data.stats).affectedKeys().hasOnly(['viewsCount'])
+        && request.resource.data.stats.viewsCount == after.size();
     }
 
-    // ── Forum categories (forumshift) ───────────────────────────────────────
+    function replyCounter() {
+      return changesOnly(['stats'])
+        && request.resource.data.stats.diff(resource.data.stats).affectedKeys().hasOnly(['repliesCount'])
+        && request.resource.data.stats.repliesCount is int
+        && request.resource.data.stats.repliesCount >= 0
+        && (request.resource.data.stats.repliesCount == resource.data.stats.repliesCount + 1
+          || request.resource.data.stats.repliesCount == resource.data.stats.repliesCount - 1);
+    }
+
+    function ownReport() {
+      let before = resource.data.get('reporting', {});
+      let after = request.resource.data.reporting;
+      return changesOnly(['reporting'])
+        && after.keys().hasOnly(['reportedBy', 'reportCount', 'reportReasons', 'lastReportedAt'])
+        && after.reportedBy.toSet() == before.get('reportedBy', []).toSet().union([userId()].toSet())
+        && after.reportCount == after.reportedBy.toSet().size()
+        && after.reportReasons.diff(before.get('reportReasons', {})).affectedKeys().hasOnly([userId()])
+        && after.reportReasons[userId()] is list
+        && after.lastReportedAt == request.time;
+    }
+
     match /forumshift/{categoryId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      // Services fetch whole categories containing embedded forums and filter
+      // accessLevel/permissions in the UI. These reads are NOT confidential.
+      allow read: if invited();
+      allow create: if admin() && request.resource.data.createdBy == userId();
+      allow update: if admin() && unchanged(['createdBy', 'createdAt']);
+      allow delete: if admin();
 
       match /forums/{forumId} {
-        allow read: if isAuthenticated();
-        allow write: if isAuthenticated();
+        allow read: if invited();
+        allow create: if admin() && request.resource.data.createdBy == userId();
+        allow update: if admin() && unchanged(['createdBy', 'createdAt']);
+        allow delete: if admin();
       }
     }
 
-    // ── Comments ────────────────────────────────────────────────────────────
+    function validNewPostModeration(data) {
+      let moderation = data.get('moderation', {});
+      return moderation is map && (
+        (moderator() && moderation.get('moderatedBy', userId()) == userId())
+        || (moderation.keys().hasOnly(['moderatorApproved', 'isUnderReview'])
+          && moderation.get('moderatorApproved', false) == false
+          && moderation.get('isUnderReview', false) == false)
+      );
+    }
+
+    match /postshift/{postId} {
+      // Existing queries do not constrain privacy/sharedWith. Retain internal
+      // queries, but do NOT present private/draft/moderation flags as read ACLs.
+      allow read: if invited();
+      allow create: if invited() && request.resource.data.authorId == userId()
+        && validText(request.resource.data.categoryId, 128)
+        && validText(request.resource.data.forumId, 128)
+        && validText(request.resource.data.title, 10000)
+        && request.resource.data.status in ['draft', 'scheduled', 'published', 'archived']
+        && validNewPostModeration(request.resource.data)
+        && (moderator() || (
+          request.resource.data.get('isPinned', false) == false
+          && request.resource.data.get('isLocked', false) == false));
+      allow update: if invited()
+        && unchanged(['authorId', 'authorName', 'createdAt', 'categoryId', 'forumId'])
+        && (!request.resource.data.keys().hasAny(['postId']) || request.resource.data.postId == postId)
+        && (unchanged(['moderation'])
+          || request.resource.data.get('moderation', {}).get('moderatedBy', userId()) == userId())
+        && (
+          (moderator() && changesOnly([
+            'title', 'description', 'content', 'privacy', 'tags', 'priority',
+            'attachment', 'scheduledFor', 'publishedAt', 'status', 'isEdited',
+            'isPinned', 'isLocked', 'moderation', 'reporting', 'updatedAt', 'postId'
+          ]))
+          || (resource.data.authorId == userId() && changesOnly([
+            'title', 'description', 'content', 'privacy', 'tags', 'priority',
+            'attachment', 'scheduledFor', 'publishedAt', 'status', 'isEdited', 'updatedAt', 'postId'
+          ]))
+          || ownLike() || ownView() || replyCounter() || ownReport()
+        );
+      allow delete: if invited() && (moderator() || resource.data.authorId == userId());
+    }
+
     match /comments/{commentId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if isAuthenticated() && isOwner('authorId');
+      allow read: if invited();
+      allow create: if invited() && validCommentAuthor(request.resource.data)
+        && validId(request.resource.data.postId)
+        && exists(/databases/$(database)/documents/postshift/$(request.resource.data.postId));
+      allow update: if invited()
+        && unchanged(['authorId', 'authorName', 'createdAt', 'postId', 'parentCommentId'])
+        && (!request.resource.data.keys().hasAny(['commentId']) || request.resource.data.commentId == commentId)
+        && (
+          ((moderator() || resource.data.authorId == userId())
+            && changesOnly(['content', 'mentions', 'attachments', 'isEdited', 'editedAt', 'updatedAt', 'commentId']))
+          || ownLike() || ownReport()
+        );
+      allow delete: if invited() && (moderator() || resource.data.authorId == userId());
     }
 
-    // ── Data progression ────────────────────────────────────────────────────
     match /data-progression-featurewise/{docId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      allow read: if invited();
+      allow create, delete: if admin();
+      allow update: if admin() && unchanged(['createdBy', 'createdAt']);
     }
-
     match /data-progression-subfeaturewise/{docId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      allow read: if invited();
+      allow create, delete: if admin();
+      allow update: if admin() && unchanged(['createdBy', 'createdAt']);
     }
-
-    // ── Evals ───────────────────────────────────────────────────────────────
     match /Evals/{evalId} {
-      allow read: if isAuthenticated();
-      allow write: if isAuthenticated();
+      allow read: if invited();
+      allow create, delete: if admin();
+      allow update: if admin() && unchanged(['createdBy', 'createdAt']);
+    }
+    match /tools/fusion-360 {
+      allow read: if invited();
+      allow create, delete: if admin();
+      allow update: if admin() && unchanged(['createdBy', 'createdAt']);
+    }
+    match /Monthly_Data/{docId} {
+      // The home/report screens read aggregate documents containing all users.
+      allow read: if invited()
+        && docId in ['Monthly_User_Performance', 'Highest_value_Parameters'];
+      allow write: if admin()
+        && docId in ['Monthly_User_Performance', 'Highest_value_Parameters'];
     }
 
-    // ── Default: deny everything else ───────────────────────────────────────
+    // Includes unaudited legacy team-task-comments, work_sessions, arbitrary
+    // collection groups, and unknown subcollections. Admin SDK bypasses rules.
     match /{document=**} {
       allow read, write: if false;
     }

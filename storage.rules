@@ -1,0 +1,130 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Same trusted, server-issued claims as Firestore. No RTDB lookup is
+    // available here; an old ID token can remain authorized until it expires.
+    function invited() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.nexusEnabled == true
+        && request.auth.token.nexusUserId is string
+        && request.auth.token.nexusUserId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.auth.token.nexusAccess in ['Forum', 'Trainee']
+        && request.auth.token.nexusRole in [
+          'ADMIN', 'Domain Expert TL', 'In-House Team TL', 'Agent Trainer TL',
+          'Domain Expert', 'In-House Team', 'Agent Trainer'
+        ];
+    }
+
+    function admin() {
+      return invited() && request.auth.token.nexusRole == 'ADMIN'
+        && request.auth.token.nexusAccess == 'Forum';
+    }
+
+    // Existing flat-path uploaders send NO ownership metadata. Those uploads
+    // remain possible, but only ADMIN can delete/replace such legacy objects.
+    // Future uploaders can send both bound keys to enable safe self deletion.
+    function validNewOwner() {
+      return request.resource.metadata.get('nexusUserId', request.auth.token.nexusUserId) == request.auth.token.nexusUserId
+        && request.resource.metadata.get('firebaseUid', request.auth.uid) == request.auth.uid;
+    }
+
+    function ownsObject() {
+      return invited()
+        && resource.metadata.get('nexusUserId', '') == request.auth.token.nexusUserId
+        && resource.metadata.get('firebaseUid', '') == request.auth.uid;
+    }
+
+    function sameOwner() {
+      return request.resource.metadata.get('nexusUserId', '') == resource.metadata.get('nexusUserId', '')
+        && request.resource.metadata.get('firebaseUid', '') == resource.metadata.get('firebaseUid', '');
+    }
+
+    function ownsPost(postId) {
+      return invited()
+        && firestore.exists(/databases/(default)/documents/postshift/$(postId))
+        && firestore.get(/databases/(default)/documents/postshift/$(postId)).data.authorId == request.auth.token.nexusUserId;
+    }
+
+    function sized(maximum) {
+      return request.resource.size > 0 && request.resource.size <= maximum;
+    }
+
+    function raster(fileName) {
+      return fileName.lower().matches('.*[.](jpg|jpeg|png|gif|webp)$')
+        && request.resource.contentType in ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    }
+
+    // Metadata/extension allowlist, not byte inspection or a malware scanner.
+    // Deliberately exclude SVG, HTML, scripts, XML, archives, installers,
+    // application/octet-stream, and macro/legacy Office formats.
+    function attachment(fileName) {
+      return raster(fileName)
+        || (fileName.lower().matches('.*[.]pdf$') && request.resource.contentType == 'application/pdf')
+        || (fileName.lower().matches('.*[.](txt|md)$') && request.resource.contentType in ['text/plain', 'text/markdown'])
+        || (fileName.lower().matches('.*[.]csv$') && request.resource.contentType in ['text/csv', 'text/plain'])
+        || (fileName.lower().matches('.*[.]json$') && request.resource.contentType in ['application/json', 'text/plain'])
+        || (fileName.lower().matches('.*[.]docx$') && request.resource.contentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+        || (fileName.lower().matches('.*[.]xlsx$') && request.resource.contentType == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        || (fileName.lower().matches('.*[.]pptx$') && request.resource.contentType == 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+    }
+
+    // forums/Components/postModal.tsx
+    match /uploads/{fileName} {
+      allow get: if invited();
+      allow create: if resource == null && invited() && validNewOwner() && sized(10 * 1024 * 1024) && attachment(fileName);
+      allow update: if (admin() || ownsObject()) && sameOwner()
+        && sized(10 * 1024 * 1024) && attachment(fileName);
+      allow delete: if admin() || ownsObject();
+    }
+
+    // forumshift1/_components/Posts/postModal.tsx: uploads before post creation.
+    match /posts/{fileName} {
+      allow get: if invited();
+      allow create: if resource == null && invited() && validNewOwner() && sized(10 * 1024 * 1024) && attachment(fileName);
+      allow update: if (admin() || ownsObject()) && sameOwner()
+        && sized(10 * 1024 * 1024) && attachment(fileName);
+      allow delete: if admin() || ownsObject();
+    }
+
+    // PostService: creates the Firestore post before uploading its attachment.
+    match /posts/{postId}/{fileName} {
+      allow get: if invited();
+      allow create: if resource == null && (admin() || ownsPost(postId)) && validNewOwner()
+        && sized(10 * 1024 * 1024) && attachment(fileName);
+      allow update: if (admin() || ownsPost(postId) || ownsObject()) && sameOwner()
+        && sized(10 * 1024 * 1024) && attachment(fileName);
+      allow delete: if admin() || ownsPost(postId) || ownsObject();
+    }
+
+    // Literal folder has a space; bind one path segment and compare it exactly.
+    // boardService and taskService do not include boardId or uploader in this path.
+    match /{folder}/attachments/{fileName} {
+      allow get: if folder == 'Board Management' && invited();
+      allow create: if resource == null && folder == 'Board Management' && invited() && validNewOwner()
+        && sized(50 * 1024 * 1024) && attachment(fileName);
+      allow update: if folder == 'Board Management' && (admin() || ownsObject())
+        && sameOwner() && sized(50 * 1024 * 1024) && attachment(fileName);
+      allow delete: if folder == 'Board Management' && (admin() || ownsObject());
+    }
+
+    // linkPreviewService: taskId can be 'temp-task'; no trustworthy board ACL
+    // can be recovered from this layout. Invited membership is the minimum.
+    match /{folder}/link-previews/{taskId}/{urlHash}/{fileName} {
+      allow get: if folder == 'Board Management' && invited();
+      allow create: if resource == null && folder == 'Board Management' && invited() && validNewOwner()
+        && sized(5 * 1024 * 1024) && raster(fileName);
+      allow update: if folder == 'Board Management' && (admin() || ownsObject())
+        && sameOwner() && sized(5 * 1024 * 1024) && raster(fileName);
+      allow delete: if folder == 'Board Management' && (admin() || ownsObject());
+    }
+
+    // No bucket listing, unknown upload folders, recursive wildcard grants,
+    // anonymous downloads, or public HTML/script uploads.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

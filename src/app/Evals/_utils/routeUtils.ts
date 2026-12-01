@@ -91,9 +91,9 @@ export function parseEvalRoute(segments: string[], allEvals?: any): {
 }
 
 export function buildEvalRoute(evalType: string, category?: string, evalKey?: string): string {
-  const parts = ['/analytics', evalType];
-  if (category) parts.push(category);
-  if (evalKey) parts.push(evalKey);
+  const parts = ['/Evals', encodeURIComponent(evalType)];
+  if (category) parts.push(encodeURIComponent(category));
+  if (evalKey) parts.push(encodeURIComponent(evalKey));
   return parts.join('/');
 }
 

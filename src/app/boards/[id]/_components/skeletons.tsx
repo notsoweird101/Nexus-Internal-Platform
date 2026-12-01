@@ -147,6 +147,8 @@ export const ListSkeleton = React.memo<ListSkeletonProps>(({
   );
 });
 
+ListSkeleton.displayName = 'ListSkeleton';
+
 // ✅ UNIFIED BOARD HEADER SKELETON - Zinc colors only
 export const BoardHeaderSkeleton: React.FC = () => (
   <div className="bg-zinc-900/30 border-b border-zinc-800/30 backdrop-blur-xl relative z-10">

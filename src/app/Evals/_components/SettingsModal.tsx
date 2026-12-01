@@ -316,7 +316,7 @@ class MetabaseService {
   }
   async fetchQuestionData(questionId: string): Promise<MetabaseResponse> {
     try {
-      const response = await fetch("/analytics/api/metabase", {
+      const response = await fetch("/Evals/api/metabase", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ questionId }),

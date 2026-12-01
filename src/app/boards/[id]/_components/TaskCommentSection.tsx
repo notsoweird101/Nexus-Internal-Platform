@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { Timestamp } from 'firebase/firestore';
+import DOMPurify from 'dompurify';
 import { 
   useTaskCommentsQuery, 
   useCreateCommentMutation, 
@@ -584,7 +585,7 @@ export function TaskCommentSection({ boardId, taskId, className = '' }: TaskComm
                       <div className="bg-zinc-800/20 rounded p-2">
                         <div 
                           className="text-zinc-300 text-xs whitespace-pre-wrap break-words leading-relaxed"
-                          dangerouslySetInnerHTML={{ __html: comment.content }}
+                          dangerouslySetInnerHTML={{ __html: typeof window === 'undefined' ? '' : DOMPurify.sanitize(comment.content, { USE_PROFILES: { html: true } }) }}
                         />
                         
                         {comment.attachments && comment.attachments.length > 0 && (

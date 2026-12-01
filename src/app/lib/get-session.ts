@@ -1,35 +1,25 @@
+import 'server-only';
 import { getIronSession } from 'iron-session';
-import { SessionData, sessionOptions, defaultSession } from './session-config';
 import { cookies } from 'next/headers';
+import { SessionData, sessionOptions, defaultSession } from './session-config';
+import { refreshIdentity } from './session-identity';
 
 export async function getSession(): Promise<SessionData> {
+  const cookieStore = await cookies();
+  if (!cookieStore.has(sessionOptions.cookieName)) return { ...defaultSession };
   try {
-    const session = await getIronSession<SessionData>(await cookies(), sessionOptions);
-    
-    if (!session.isLoggedIn || !session.expiresAt || Date.now() > session.expiresAt) {
-      return defaultSession;
-    }
-    
-    return session;
-  } catch (error) {
-    console.error('Error getting session:', error);
-    return defaultSession;
+    const session = await getIronSession<SessionData>(cookieStore, sessionOptions);
+    // Cookie roles are a render hint, never the authority. Re-read the live
+    // invitation and Firebase account on every server authorization decision.
+    return await refreshIdentity(session) || { ...defaultSession };
+  } catch {
+    return { ...defaultSession }; // fail closed, never print identity/secrets
   }
 }
 
 export async function getSessionUser() {
   const session = await getSession();
-  
-  if (!session.isLoggedIn) {
-    return null;
-  }
-  
-  return {
-    userId: session.userId,
-    userType: session.userType,
-    email: session.email,
-    name: session.name,
-    photoURL: session.photoURL,
-    access: session.access,
-  };
+  if (!session.isLoggedIn) return null;
+  const { userId, userType, email, name, photoURL, access } = session;
+  return { userId, userType, email, name, photoURL, access };
 }

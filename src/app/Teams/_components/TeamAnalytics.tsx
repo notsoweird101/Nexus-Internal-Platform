@@ -600,15 +600,18 @@ export function TeamAnalytics({ team, tasks, memberById, loading, focusMemberId,
       }
 
       const safe = (s: string) => s.replace(/\s+/g, '-').toLowerCase();
-      await html2pdf()
-        .set({
+      // The library implements pagebreak but omits it from its public types.
+      const pdf = html2pdf();
+      const pdfOptions: Parameters<typeof pdf.set>[0] & { pagebreak: { mode: string[] } } = {
           margin: 0.4,
           filename: `analytics-${safe(focusName ?? team.teamName)}.pdf`,
           image: { type: 'jpeg', quality: 0.95 },
           html2canvas: { scale: 1, useCORS: true },
           jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
           pagebreak: { mode: ['avoid-all'] },
-        })
+        };
+      await pdf
+        .set(pdfOptions)
         .from(wrapper)
         .save();
     } catch (e) {

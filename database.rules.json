@@ -1,24 +1,190 @@
 {
   "rules": {
+    ".read": false,
+    ".write": false,
     "invitedUsers": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+      ".indexOn": ["email", "type", "status"],
+      "$userId": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)",
+        ".validate": "newData.hasChildren(['email', 'type', 'status', 'access'])",
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 254 && newData.val().contains('@') && (!data.exists() || newData.val() == data.val())"
+        },
+        "type": {
+          ".validate": "newData.isString() && newData.val().matches(/^(ADMIN|Admin|admin|General Agents|GeneralAgents|Domain Expert( TL)?|In-House Team( TL)?|Agent Trainer( TL)?)$/)"
+        },
+        "access": { ".validate": "newData.val() == 'Forum' || newData.val() == 'Trainee'" },
+        "status": { ".validate": "newData.val() == 'Invited' || newData.val() == 'Joined' || newData.val() == 'Inactive' || newData.val() == 'Disabled'" },
+        "enabled": { ".validate": "newData.isBoolean()" },
+        "disabled": { ".validate": "newData.isBoolean()" },
+        "name": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().child('status').val().matches(/^(Invited|Joined)$/) && data.parent().child('enabled').val() != false && data.parent().child('disabled').val() != true",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "profileImage": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().child('status').val().matches(/^(Invited|Joined)$/) && data.parent().child('enabled').val() != false && data.parent().child('disabled').val() != true",
+          ".validate": "newData.isString() && newData.val().length <= 2048 && (newData.val() == '' || newData.val().beginsWith('https://') || newData.val().beginsWith('/') || newData.val().beginsWith('http://127.0.0.1:') || newData.val().beginsWith('http://localhost:'))"
+        },
+        "isOnline": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().child('status').val().matches(/^(Invited|Joined)$/) && data.parent().child('enabled').val() != false && data.parent().child('disabled').val() != true",
+          ".validate": "newData.isBoolean()"
+        },
+        "lastSeen": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().child('status').val().matches(/^(Invited|Joined)$/) && data.parent().child('enabled').val() != false && data.parent().child('disabled').val() != true",
+          ".validate": "(newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 60000) || (newData.isString() && newData.val().length <= 64)"
+        },
+        "lastActivity": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().child('status').val().matches(/^(Invited|Joined)$/) && data.parent().child('enabled').val() != false && data.parent().child('disabled').val() != true",
+          ".validate": "(newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 60000) || (newData.isString() && newData.val().length <= 64)"
+        }
+      }
+    },
+    "presence": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+      "$userId": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && root.child('invitedUsers').child($userId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child($userId).child('enabled').val() != false && root.child('invitedUsers').child($userId).child('disabled').val() != true",
+        ".validate": "newData.hasChildren(['state', 'timestamp'])",
+        "state": { ".validate": "newData.val() == 'online' || newData.val() == 'offline' || newData.val() == 'away'" },
+        "timestamp": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 60000" },
+        "lastActivity": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 60000" },
+        "deviceId": { ".validate": "newData.isString() && newData.val().length <= 256" },
+        "browser": { ".validate": "newData.isString() && newData.val().length <= 512" },
+        "$field": { ".validate": false }
+      }
     },
     "categories": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+      "$categoryId": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)",
+        ".validate": "newData.hasChildren() && (!data.child('createdBy').exists() || newData.child('createdBy').val() == data.child('createdBy').val())"
+      }
     },
     "boardDeletionRequests": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/)",
+      ".indexOn": ["requestedBy", "status"],
+      "$requestId": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.child('requestedBy').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && ((!data.exists() && newData.child('requestedBy').val() == auth.token.nexusUserId && newData.child('status').val() == 'pending') || (!newData.exists() && data.child('requestedBy').val() == auth.token.nexusUserId && data.child('status').val() == 'pending') || (auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)))",
+        ".validate": "newData.hasChildren(['boardId', 'requestedBy', 'requestedAt', 'status']) && (!data.exists() || (newData.child('requestedBy').val() == data.child('requestedBy').val() && newData.child('boardId').val() == data.child('boardId').val() && newData.child('requestedAt').val() == data.child('requestedAt').val()))",
+        "boardId": { ".validate": "newData.isString() && newData.val().length <= 128" },
+        "requestedBy": { ".validate": "newData.isString() && newData.val().length <= 128" },
+        "status": { ".validate": "newData.val() == 'pending' || newData.val() == 'approved' || newData.val() == 'rejected'" },
+        "reason": { ".validate": "newData.isString() && newData.val().length <= 4000" }
+      }
+    },
+    "post": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+      "$categoryId": {
+        "$forumId": {
+          ".indexOn": ["timestamp", "userID"],
+          "$postId": {
+            ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && ((!data.exists() && newData.child('userID').val() == auth.token.nexusUserId && newData.child('userType').val() == auth.token.nexusRole && !newData.child('replies').exists() && !newData.child('likes').exists() && !newData.child('views/viewedBy').exists() && newData.child('views/count').val() == 0) || (!newData.exists() && data.child('userID').val() == auth.token.nexusUserId) || (auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)))",
+            ".validate": "newData.hasChildren(['userID', 'userType', 'timestamp', 'title']) && (!data.exists() || (newData.child('userID').val() == data.child('userID').val() && newData.child('userType').val() == data.child('userType').val() && newData.child('timestamp').val() == data.child('timestamp').val()))",
+            "userID": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,128}$/)" },
+            "title": {
+              ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('userID').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 10000"
+            },
+            "description": {
+              ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('userID').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+              ".validate": "newData.isString() && newData.val().length <= 100000"
+            },
+            "Priority": {
+              ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('userID').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+              ".validate": "newData.val() == 'Urgent' || newData.val() == 'High' || newData.val() == 'Medium' || newData.val() == 'Low'"
+            },
+            "likes": {
+              "$userId": {
+                ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().parent().child('userID').exists()",
+                ".validate": "newData.val() == true"
+              }
+            },
+            "views": {
+              "viewedBy": {
+                "$userId": {
+                  ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().parent().parent().child('userID').exists()",
+                  ".validate": "newData.val() == true"
+                }
+              },
+              "count": {
+                ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().child('viewedBy').child(auth.token.nexusUserId).val() == true && newData.isNumber() && newData.val() == data.val() + 1",
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
+              }
+            },
+            "replies": {
+              "$replyId": {
+                ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().parent().child('userID').exists() && ((!data.exists() && newData.child('userID').val() == auth.token.nexusUserId && (newData.child('likes').val() == 0 || !newData.child('likes').exists())) || (!newData.exists() && data.child('userID').val() == auth.token.nexusUserId))",
+                ".validate": "newData.hasChildren(['userID', 'comment', 'timestamp']) && (!data.exists() || (newData.child('userID').val() == data.child('userID').val() && newData.child('timestamp').val() == data.child('timestamp').val() && newData.child('username').val() == data.child('username').val()))",
+                "comment": {
+                  ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('userID').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+                  ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100000"
+                },
+                "edited": {
+                  ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('userID').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+                  ".validate": "newData.isBoolean()"
+                },
+                "editedAt": {
+                  ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && data.parent().child('userID').val() == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+                  ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+                },
+                "likes": {
+                  "$userId": {
+                    ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && $userId == auth.token.nexusUserId && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && data.parent().parent().child('userID').exists()",
+                    ".validate": "newData.val() == true"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "scheduled_posts": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+      "$categoryId": {
+        "$forumId": {
+          ".indexOn": ["scheduledFor", "userID"],
+          "$postId": {
+            ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && ((!data.exists() && newData.child('userID').val() == auth.token.nexusUserId && newData.child('userType').val() == auth.token.nexusRole && !newData.child('replies').exists() && !newData.child('likes').exists() && !newData.child('views/viewedBy').exists() && newData.child('views/count').val() == 0) || (!newData.exists() && data.child('userID').val() == auth.token.nexusUserId) || (auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)))",
+            ".validate": "newData.hasChildren(['userID', 'userType', 'title', 'scheduledFor']) && newData.child('userID').isString() && newData.child('scheduledFor').isString() && !newData.child('_scheduler').exists() && !newData.child('processing').exists() && !newData.child('processingStarted').exists() && !newData.child('processingError').exists() && (!data.exists() || (newData.child('userID').val() == data.child('userID').val() && newData.child('userType').val() == data.child('userType').val()))"
+          }
+        }
+      }
     },
-    "$other": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+    "notifications": {
+      "$emailKey": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && $emailKey == root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().replace('.', '_')",
+        "$notificationId": {
+          ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && ((!newData.exists() && $emailKey == root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().replace('.', '_')) || (!data.exists() && newData.child('read').val() == false && ((newData.child('fromUserId').val() == auth.token.nexusUserId && newData.child('type').val().matches(/^(mention|report|board_invite_request)$/)) || (newData.child('type').val() == 'board_deletion_request' && root.child('boardDeletionRequests').child(newData.child('requestId').val()).child('requestedBy').val() == auth.token.nexusUserId))) || (auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)))",
+          ".validate": "newData.hasChildren(['type', 'timestamp', 'read']) && (!data.exists() || (newData.child('type').val() == data.child('type').val() && newData.child('fromUserId').val() == data.child('fromUserId').val() && newData.child('timestamp').val() == data.child('timestamp').val()))",
+          "timestamp": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "message": { ".validate": "newData.isString() && newData.val().length <= 4000" },
+          "read": {
+            ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && $emailKey == root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().replace('.', '_') && data.parent().exists()",
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    },
+    "reports": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/)",
+      "$reportId": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && ((!data.exists() && newData.child('reporterId').val() == auth.token.nexusUserId) || (auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)))",
+        ".validate": "newData.hasChildren(['reporterId', 'itemId', 'type', 'timestamp']) && (!data.exists() || (newData.child('reporterId').val() == data.child('reporterId').val() && newData.child('itemId').val() == data.child('itemId').val() && newData.child('timestamp').val() == data.child('timestamp').val()))"
+      }
+    },
+    "ClockTracker": {
+      "$userId": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee') && ($userId == auth.token.nexusUserId || (auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum'))"
+      }
+    },
+    "linkPreviews": {
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && (auth.token.nexusAccess == 'Forum' || auth.token.nexusAccess == 'Trainee')",
+      "$urlHash": {
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.nexusEnabled == true && auth.token.nexusRole == 'ADMIN' && auth.token.nexusAccess == 'Forum' && auth.token.nexusUserId.matches(/^[A-Za-z0-9_-]{1,128}$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('email').val().toLowerCase() == auth.token.email.toLowerCase() && root.child('invitedUsers').child(auth.token.nexusUserId).child('status').val().matches(/^(Invited|Joined)$/) && root.child('invitedUsers').child(auth.token.nexusUserId).child('access').val() == 'Forum' && root.child('invitedUsers').child(auth.token.nexusUserId).child('enabled').val() != false && root.child('invitedUsers').child(auth.token.nexusUserId).child('disabled').val() != true && root.child('invitedUsers').child(auth.token.nexusUserId).child('type').val().toLowerCase().matches(/^(admin|general agents|generalagents)$/)",
+        ".validate": "newData.hasChildren(['url', 'extractedAt']) && newData.child('url').isString() && (!data.exists() || newData.child('url').val() == data.child('url').val())"
+      }
     }
   }
 }

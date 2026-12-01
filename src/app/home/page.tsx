@@ -138,6 +138,12 @@ export default function Dashboard() {
     );
   }
 
+  return <DashboardContent />;
+}
+
+function DashboardContent() {
+  const { session, isAuthenticated } = useServerSession();
+  // Keep the dashboard's hook order stable when session refresh shows loading.
   // ✅ Get user info from session
   const userName = session?.name || session?.email?.split('@')[0] || 'User';
   const userEmail = session?.email || '';

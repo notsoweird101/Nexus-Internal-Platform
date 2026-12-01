@@ -567,7 +567,7 @@ export default function EnhancedSidebar({
             <button
               onClick={() => handleNavigation("/Evals/compare")}
               className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center group ${
-                isActive("/analytics/compare")
+                isActive("/Evals/compare")
                   ? "bg-zinc-600/20 text-zinc-400 border border-zinc-500/30"
                   : "text-white/70 hover:bg-zinc-800/50 hover:text-white"
               }`}

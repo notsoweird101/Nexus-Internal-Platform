@@ -766,18 +766,18 @@ const Header = memo(function Header({ onToggleSidebar }: HeaderProps) {
   const activeItem = useMemo(() => findBestMatch(filteredMenuItems, pathname), [filteredMenuItems, pathname]);
 
   return (
-    <header className="bg-zinc-950/40 w-full z-40 border-b border-white/10 font-manrope flex h-[8vh] items-center justify-between px-6 backdrop-blur-md">
+    <header className="bg-zinc-950/40 w-full z-40 border-b border-white/10 font-manrope flex h-[8vh] items-center justify-between gap-2 px-2 sm:px-6 backdrop-blur-md">
       {/* LOGO */}
-      <button onClick={handleLogoClick} className="flex items-center hover:opacity-80 transition-opacity">
+      <button aria-label="Nexus home" onClick={handleLogoClick} className="flex shrink-0 items-center hover:opacity-80 transition-opacity">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
             <LayoutDashboard className="w-4 h-4 text-orange-300" strokeWidth={1.5} />
           </div>
-          <span className="text-zinc-100 font-semibold text-sm font-manrope tracking-wide">Nexus</span>
+          <span className="hidden sm:inline text-zinc-100 font-semibold text-sm font-manrope tracking-wide">Nexus</span>
         </div>
       </button>
       {/* NAVIGATION */}
-      <div className="bg-zinc-800/50 backdrop-blur-sm border border-zinc-700/50 rounded-xl px-2 py-1 relative">
+      <div className="min-w-0 flex-1 lg:flex-none overflow-x-auto scrollbar-hide bg-zinc-800/50 backdrop-blur-sm border border-zinc-700/50 rounded-xl px-2 py-1 relative">
         {activeIndicatorStyle.width > 0 && (
           <div
             className="absolute top-1 bottom-1 bg-zinc-700/50 backdrop-blur-md border border-white/10 rounded-lg shadow-lg py-4"
@@ -801,7 +801,7 @@ const Header = memo(function Header({ onToggleSidebar }: HeaderProps) {
                     linkRefs.current[item.path] = el;
                   }
                 }}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 relative z-10 ${
+                className={`shrink-0 whitespace-nowrap px-2 lg:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 relative z-10 ${
                   isActive ? "text-white" : "text-zinc-400 hover:text-white"
                 } ${
                   !item.isVisible ? "hidden" : ""
@@ -817,7 +817,7 @@ const Header = memo(function Header({ onToggleSidebar }: HeaderProps) {
         </nav>
       </div>
       {/* RIGHT SECTION */}
-      <div className="flex justify-end">
+      <div className="flex shrink-0 justify-end">
         <div className="flex items-center bg-zinc-800/50 backdrop-blur-sm border border-zinc-700/50 rounded-xl pl-1 pr-2 py-2 h-12">
           {/* NOTIFICATIONS */}
           <div className="relative" ref={notifRef}>
@@ -894,6 +894,8 @@ const Header = memo(function Header({ onToggleSidebar }: HeaderProps) {
           {/* PROFILE SECTION */}
           <div className="relative" ref={profileRef}>
             <button
+              aria-label="User menu"
+              aria-expanded={showProfileDropdown}
               onClick={() => setShowProfileDropdown(!showProfileDropdown)}
               className="flex items-center gap-1 hover:bg-zinc-700/40 transition-all duration-200 rounded-lg px-2 py-1 group"
             >

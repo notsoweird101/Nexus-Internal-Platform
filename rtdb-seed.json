@@ -1,19 +1,26 @@
 {
   "invitedUsers": {
-    "aditya-verma-admin": {
-      "email": "aditya.verma@softage.ai",
-      "name": "Aditya Verma",
+    "demo-admin": {
+      "email": "admin@example.test",
+      "name": "Alex Morgan",
       "type": "ADMIN",
       "access": "Forum",
-      "status": "Pending",
-      "project": "Nexus",
-      "invitedAt": "2026-06-06",
-      "joiningdate": "-",
+      "status": "Invited",
+      "project": "Fictional sandbox",
       "profileImage": "",
       "isOnline": false,
-      "lastSeen": 0,
-      "boards": [],
-      "permissions": []
+      "lastSeen": 0
+    },
+    "demo-member": {
+      "email": "member@example.test",
+      "name": "Sam Rivera",
+      "type": "In-House Team",
+      "access": "Forum",
+      "status": "Invited",
+      "project": "Fictional sandbox",
+      "profileImage": "",
+      "isOnline": false,
+      "lastSeen": 0
     }
   }
 }
