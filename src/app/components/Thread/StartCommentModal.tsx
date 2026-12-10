@@ -18,13 +18,16 @@ export default function StartCommentModal({
 }: {
   threadItemProps: ThreadInterface, isOpen: boolean 
 }) {
-  if (!isOpen) return null;
+  return isOpen ? <CommentModalContent threadItemProps={threadItemProps} /> : null;
+}
+
+function CommentModalContent({ threadItemProps }: { threadItemProps: ThreadInterface }) {
   const { authUser, language } = useReduxSelector();
   const dispatch = useAppDispatch();
   const modalRef = useRef<HTMLDivElement>(null);
   const [images, setImages] = useState<any[]>([]);
   const [commentValue, setCommentValue] = useState("");
-  const commentContentEl = document.querySelector(".start-comment-content");
+  const commentContentEl = typeof document === 'undefined' ? null : document.querySelector(".start-comment-content");
   const { push } = useRouter();
 
   const onCommentChange = (e: ContentEditableEvent) => {

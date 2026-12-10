@@ -103,7 +103,7 @@ export function ForumHeader({
         <div className="pb-2 border-b border-white/10 mb-2">
           <nav className="flex items-center space-x-2 text-xs">
             <Link
-              href="/forumshift"
+              href="/forumshift1"
               className="flex items-center text-zinc-400 hover:text-white transition-colors"
             >
               <Home className="w-4 h-4" />
@@ -112,7 +112,7 @@ export function ForumHeader({
             <ChevronRight className="w-3 h-3 text-zinc-500" />
 
             <Link
-              href="/forumshift"
+              href="/forumshift1"
               className="text-zinc-400 hover:text-white transition-colors"
             >
               Forums

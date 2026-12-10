@@ -684,7 +684,7 @@ const EvalRenderer = React.memo(function EvalRenderer({ evalType, category, tool
                       key={featureId}
                       className="group p-6 bg-gradient-to-br from-zinc-700/20 to-zinc-800/20 border border-white/10 hover:border-zinc-500/50 rounded-xl cursor-pointer transition-all duration-300"
                       onClick={() => {
-                        const path = `/analytics/${evalType}/${category}/${toolId}/${featureId}`;
+                        const path = `/Evals/${[evalType, category, toolId, featureId].map(encodeURIComponent).join('/')}`;
                         console.log('🔗 Navigating to feature:', path);
                         
                         // Use React navigation instead of full page reload

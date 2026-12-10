@@ -62,12 +62,12 @@ export function PermissionGate({
   const rbacInitialized = useRBACStore(state => state.initialized);
   const userMeta = useUserMeta();
   const userManagement = useUserManagementPermissions();
-  const sectionAccess = section ? useSectionAccess() : null;
-  const taskPermissions = taskAction ? useTaskPermissions() : null;
-  const boardPermissions = boardAction ? useBoardPermissions() : null;
-  const listPermissions = listAction ? useListPermissions() : null;
-  const forumPermissions = forumAction ? useForumPermissions() : null;
-  const trainingPermissions = trainingAction ? useTrainingPermissions() : null;
+  const sectionAccess = useSectionAccess();
+  const taskPermissions = useTaskPermissions();
+  const boardPermissions = useBoardPermissions();
+  const listPermissions = useListPermissions();
+  const forumPermissions = useForumPermissions();
+  const trainingPermissions = useTrainingPermissions();
 
   // Wait for RBAC to initialize before deciding access — prevents "Access Denied" flash
   if (!rbacInitialized) return null;
@@ -101,10 +101,12 @@ export function PermissionGate({
           break;
         case 'home':
           conditions.push(sectionAccess.home);
+          break;
         case 'attendance':
-          conditions.push(sectionAccess.attendance)
+          conditions.push(sectionAccess.attendance);
+          break;
         case 'teams':
-          conditions.push(sectionAccess.teams)
+          conditions.push(sectionAccess.teams);
           break;
       }
     }

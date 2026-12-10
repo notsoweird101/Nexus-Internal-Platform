@@ -1,73 +1,50 @@
-// app/api/youtube-metadata/route.ts
-import { NextRequest, NextResponse } from 'next/server';
-import axios from 'axios';
+import type { NextRequest } from 'next/server';
+import { requireApiUser } from '@/app/lib/api-guard';
+import {
+  ApiError, apiErrorResponse, apiJson, fetchProviderJson, isRecord, providerError, requireIntegration,
+} from '@/app/lib/integration-runtime';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+function youtubeVideoId(value: string | null): string {
+  const invalid = () => new ApiError(400, 'INVALID_INPUT', 'Provide a valid HTTPS YouTube video URL.');
+  if (!value || value.length > 2048) throw invalid();
+  let url: URL;
+  try { url = new URL(value); } catch { throw invalid(); }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+      !['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(url.hostname)) throw invalid();
+  let id: string | null = null;
+  if (url.hostname === 'youtu.be') id = /^\/([A-Za-z0-9_-]{11})\/?$/.exec(url.pathname)?.[1] ?? null;
+  else if (url.pathname === '/watch' && url.searchParams.getAll('v').length === 1) id = url.searchParams.get('v');
+  else id = /^\/(?:embed|shorts|live)\/([A-Za-z0-9_-]{11})\/?$/.exec(url.pathname)?.[1] ?? null;
+  if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) throw invalid();
+  return id;
+}
 
 export async function GET(request: NextRequest) {
-  // Get URL parameter
-  const { searchParams } = new URL(request.url);
-  const url = searchParams.get('url');
-  
-  if (!url) {
-    return NextResponse.json({ error: 'No URL provided' }, { status: 400 });
-  }
-  
-  // Extract video ID from the URL
-  let videoId: string | null = null;
-  
   try {
-    if (url.includes('youtube.com/watch')) {
-      const urlObj = new URL(url);
-      videoId = urlObj.searchParams.get('v');
-    } else if (url.includes('youtu.be/')) {
-      const parts = url.split('youtu.be/');
-      if (parts.length > 1) {
-        videoId = parts[1].split('?')[0];
-      }
-    } else if (url.includes('youtube.com/embed/')) {
-      const parts = url.split('youtube.com/embed/');
-      if (parts.length > 1) {
-        videoId = parts[1].split('?')[0];
-      }
+    await requireApiUser(request);
+    if (request.nextUrl.searchParams.getAll('url').length !== 1) {
+      throw new ApiError(400, 'INVALID_INPUT', 'Provide exactly one YouTube URL.');
     }
-    
-    if (!videoId) {
-      return NextResponse.json({ error: 'Invalid YouTube URL' }, { status: 400 });
+    const videoId = youtubeVideoId(request.nextUrl.searchParams.get('url'));
+    requireIntegration('YouTube metadata', 'YOUTUBE_METADATA_ENABLED');
+    // Only the validated ID leaves the server. Never fetch a caller's URL or follow redirects.
+    const endpoint = new URL('https://www.youtube.com/oembed');
+    endpoint.searchParams.set('url', `https://www.youtube.com/watch?v=${videoId}`);
+    endpoint.searchParams.set('format', 'json');
+    const data = await fetchProviderJson(endpoint, { headers: { Accept: 'application/json' } }, 64 * 1024);
+    if (!isRecord(data) || typeof data.title !== 'string' || !data.title.trim() || data.title.length > 512 ||
+        (data.author_name !== undefined && (typeof data.author_name !== 'string' || data.author_name.length > 512))) {
+      throw providerError();
     }
-    
-    // Clean up the video ID
-    videoId = videoId.replace(/[^a-zA-Z0-9\-_]/g, '');
-    
-    // Use noembed.com to fetch video metadata (no API key required)
-   const response = await axios.get(
-      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`
-    );
-    
-    if (response.data && response.data.title) {
-      // Return the metadata
-      return NextResponse.json({
-        title: response.data.title,
-        author: response.data.author_name || 'YouTube Channel',
-        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-      });
-    } else {
-      // Fallback if noembed fails to provide data
-      return NextResponse.json({
-        title: 'YouTube Video',
-        author: 'YouTube Channel',
-        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
-      });
-    }
+    return apiJson({
+      title: data.title,
+      author: data.author_name || 'YouTube Channel',
+      thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+    });
   } catch (error) {
-    console.error('Error fetching YouTube metadata:', error);
-    
-    // Return error with fallback data
-    return NextResponse.json({ 
-      error: 'Failed to fetch video metadata',
-      fallback: {
-        title: 'YouTube Video',
-        author: 'YouTube Channel',
-        thumbnailUrl: videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : ''
-      }
-    }, { status: 500 });
+    return apiErrorResponse(error);
   }
 }

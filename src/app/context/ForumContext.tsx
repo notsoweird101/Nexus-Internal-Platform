@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useRef } from 'r
 import { get, ref } from "firebase/database";
 import { database } from "@/app/utils/init-firebase";
 import { setCache, getCache } from "@/app/utils/cacheManager";
+import { useServerSession } from '@/app/_providers/SessionClientProvider';
 
 // Define your types
 interface Forum {
@@ -28,6 +29,7 @@ interface ForumContextType {
 const ForumContext = createContext<ForumContextType | null>(null);
 
 export const ForumProvider = ({ children }: { children: React.ReactNode }) => {
+  const { isAuthenticated } = useServerSession();
   const [forumData, setForumData] = useState<Record<string, Category>>({});
   const [postCounts, setPostCounts] = useState<Record<string, number>>({});
   const [isLoading, setIsLoading] = useState(true);
@@ -106,8 +108,9 @@ export const ForumProvider = ({ children }: { children: React.ReactNode }) => {
   };
   
   useEffect(() => {
+    if (!isAuthenticated) { setIsLoading(false); return; }
     fetchForumData();
-  }, []);
+  }, [isAuthenticated]);
   
   return (
     <ForumContext.Provider value={{ 

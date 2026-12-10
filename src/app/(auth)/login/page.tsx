@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useAuth } from "@/app/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard } from "lucide-react";
+import { useFirebaseEmulators } from '@/app/utils/init-firebase';
 import "./page.css";
 import {
   CalendarWindow,
@@ -19,7 +20,19 @@ export default function LoginPage() {
   const { push } = useRouter();
   
   // Use the AuthContext login function
-  const { loginWithGoogle } = useAuth();
+  const { loginWithGoogle, login } = useAuth();
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleLocalLogin = async (role: 'admin' | 'member') => {
+    setLoading(true);
+    setErrorMessage('');
+    try {
+      await login(`${role}@example.test`, 'NexusLocalOnly!2026');
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Local sign in failed. Run npm run local.');
+      setLoading(false);
+    }
+  };
   
   const phrases = [
     "Hello!",
@@ -57,7 +70,7 @@ export default function LoginPage() {
       console.error('❌ LoginPage: Error message:', error?.message);
 
       // Show error to user
-      alert(error?.message || 'Login failed. Please try again.');
+      setErrorMessage(error?.message || 'Login failed. Please try again.');
 
       // Reset loading state on error
       setLoading(false);
@@ -131,7 +144,14 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {/* Enhanced Login Button with popup messaging */}
+          {useFirebaseEmulators ? (
+            <div className="w-full max-w-xs space-y-3">
+              <p className="text-center text-xs leading-relaxed text-amber-200">Local sandbox · fictional accounts<br />Real Firebase emulators, no company services</p>
+              <button type="button" disabled={loading} onClick={() => handleLocalLogin('admin')} className="w-full rounded-xl bg-orange-200 py-3 text-sm font-semibold text-zinc-900 disabled:opacity-50">{loading ? 'Signing in…' : 'Explore as administrator'}</button>
+              <button type="button" disabled={loading} onClick={() => handleLocalLogin('member')} className="w-full rounded-xl border border-white/20 bg-white/5 py-3 text-sm text-white disabled:opacity-50">Explore as team member</button>
+              <p className="text-center text-xs text-zinc-400">Changes persist in your local sandbox only.</p>
+            </div>
+          ) : (
           <button
             type="button"
             onClick={handleGoogleLogin}
@@ -175,6 +195,8 @@ export default function LoginPage() {
               </>
             )}
           </button>
+          )}
+          {errorMessage && <p role="alert" className="mt-4 max-w-xs text-center text-sm text-red-300">{errorMessage}</p>}
 
         </div>
       </div>

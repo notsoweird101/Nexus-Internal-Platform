@@ -404,6 +404,7 @@ export default function UsersPage() {
   const [search, setSearch] = useState<string>("");
   const [users, setUsers] = useState<User[]>([]);
   const [inviteEmail, setInviteEmail] = useState<string>("");
+  const [invitationNotice, setInvitationNotice] = useState('');
   const [selectedUserType, setSelectedUserType] = useState<string>("Domain Expert");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isInviting, setIsInviting] = useState<boolean>(false);
@@ -623,7 +624,7 @@ export default function UsersPage() {
       const newUserRef = push(ref(database, "invitedUsers"));
       
       const newUserData = {
-        email: inviteEmail,
+        email: inviteEmail.trim().toLowerCase(),
         name: "-",
         joiningdate: "-",
         status: "Invited",
@@ -642,8 +643,8 @@ export default function UsersPage() {
       
       await set(newUserRef, newUserData);
 
-      // Send email using API
-      await fetch("/api/sendEmail", {
+      // Saving an invitation and delivering mail are separate outcomes.
+      const emailResponse = await fetch("/api/sendEmail", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -654,9 +655,10 @@ export default function UsersPage() {
       });
 
       setInviteEmail("");
-      console.log("✅ User invited successfully!");
+      setInvitationNotice(emailResponse.ok ? 'Invitation saved; email accepted by the mail provider.' : 'Invitation saved, but email was NOT sent. Email is disabled or unavailable; configure it before inviting real users.');
     } catch (error) {
       console.error("❌ Error inviting user:", error);
+      setInvitationNotice('Unable to save the invitation. Check your permissions and database connection.');
     } finally {
       setIsInviting(false);
     }
@@ -870,7 +872,7 @@ export default function UsersPage() {
         const newUserRef = push(ref(database, "invitedUsers"));
         
         const bulkUserData = {
-          email: userData.email,
+          email: userData.email.trim().toLowerCase(),
           name: "-",
           joiningdate: "-",
           status: "Invited",
@@ -889,7 +891,7 @@ export default function UsersPage() {
         
         await set(newUserRef, bulkUserData);
 
-        await fetch("/api/sendEmail", {
+        const emailResponse = await fetch("/api/sendEmail", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -899,7 +901,12 @@ export default function UsersPage() {
           }),
         });
 
-        success++;
+        if (!emailResponse.ok) {
+          errors.push(`${userData.email}: Invitation saved, but email was not sent (disabled or unavailable).`);
+          failed++;
+        } else {
+          success++;
+        }
       } catch (error) {
         console.error(`Error inviting ${userData.email}:`, error);
         errors.push(`${userData.email}: Failed to send invitation`);
@@ -1160,6 +1167,7 @@ export default function UsersPage() {
                   </div>
                 </div>
 
+                {invitationNotice && <p role="status" className="mb-3 text-sm text-amber-200">{invitationNotice}</p>}
                 <AnimatePresence mode="wait">
                   {!showBulkInvite ? (
                     // Single Invite Form
