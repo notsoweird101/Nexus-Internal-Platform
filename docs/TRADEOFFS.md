@@ -10,6 +10,8 @@ The source shows **what was built**, but it does not establish every original de
 
 No original credentials, employee records, token values or private service URLs are reproduced or used. This documentation pass runs no package/app commands and makes no source/config/test/Git changes. Parent-observed tests are recorded separately in [VERIFICATION](./VERIFICATION.md); they are not new test executions by this pass. No original live service was accessed. Upstream history, including exposed credentials, is retained, and no license file is present; source cleanup is neither credential rotation nor permission to redistribute.
 
+For the requested deeper caching discussion, read [Caching deep dive and a FastAPI PostgreSQL alternative](./SYSTEM-DESIGN.md#caching-deep-dive-and-a-fastapi-postgresql-alternative). It covers current Nexus defects, what to cache and not cache, before/after frontend and SQL/API examples, revision-gated cache-aside, authorization, stale-refill races, stampedes, outages, reconnects, an exact module migration map, and recommended tests. All Python/PostgreSQL/Redis examples there are **proposed**, not an implemented or benchmarked backend.
+
 ## Contents
 
 1. [The system in ninety seconds](#the-system-in-ninety-seconds)

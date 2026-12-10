@@ -10,6 +10,8 @@ This guide explains the **actual inspected source**, not a proposed product arch
 
 This inventory explains source responsibilities; runtime results belong to the separate [verification ledger](./VERIFICATION.md). No original live services or exposed credentials were used.
 
+**Caching and PostgreSQL study path:** the [Nexus-specific caching deep dive](./SYSTEM-DESIGN.md#caching-deep-dive-and-a-fastapi-postgresql-alternative) audits the current caches, maps cache candidates and production failure cases, and shows proposed FastAPI/SQL/Redis/React code. Its [migration surface map](./SYSTEM-DESIGN.md#exact-nexus-migration-surfaces) explains which existing modules would change. That backend is a documented alternative, not an implemented directory or migration.
+
 ### Current repair at a glance
 
 - **Framework:** Next **16.4.6**, with React/React DOM **18.3.1** retained for inherited UI compatibility. React 18 produces a deprecation warning; React 19 remains a planned migration. Webpack is selected explicitly. Compatible dependency updates have been applied; remaining findings are recorded in VERIFICATION.
